@@ -329,7 +329,7 @@ Difficulty: easy on days 1-10, medium on days 11-20, more advanced on days 21-30
 - [x] 10. dependency-vuln-checker - Check pinned deps against the OSV database (security)
 
 ## Day 28 - Deployment tooling
-- [ ] 01. compose-validator - Validate docker-compose files and common mistakes (devops)
+- [x] 01. compose-validator - Validate docker-compose files and common mistakes (devops)
 - [ ] 02. k8s-manifest-linter - Lint Kubernetes manifests for missing limits and probes (devops)
 - [ ] 03. terraform-plan-summarizer - Summarize terraform plan JSON output (devops)
 - [ ] 04. deploy-runner - Run a deploy checklist with confirmations (devops)

@@ -262,6 +262,14 @@
    1
   ]
  },
+ "devops/compose-validator": {
+  "values": {
+   "file": "compose-broken.yml"
+  },
+  "exit": [
+   1
+  ]
+ },
  "devops/cron-explainer": {
   "values": {
    "file": "crontab.txt",
