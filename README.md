@@ -51,7 +51,7 @@ The table below is rebuilt by `python tools/update_index.py` from `PLAN.md` and 
 
 <!-- INDEX:START -->
 
-**Progress: 286/300 done**
+**Progress: 287/300 done**
 
 | Day | # | Script | Category | Source | Live |
 | --- | --- | --- | --- | --- | --- |
@@ -341,6 +341,7 @@ The table below is rebuilt by `python tools/update_index.py` from `PLAN.md` and 
 | 29 | 04 | tfidf-search | text | [tfidf-search](scripts/text/tfidf-search/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/text/tfidf-search/) |
 | 29 | 05 | duplicate-text-finder | text | [duplicate-text-finder](scripts/text/duplicate-text-finder/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/text/duplicate-text-finder/) |
 | 29 | 06 | regex-tester | text | [regex-tester](scripts/text/regex-tester/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/text/regex-tester/) |
+| 29 | 07 | template-renderer | text | [template-renderer](scripts/text/template-renderer/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/text/template-renderer/) |
 
 <!-- INDEX:END -->
 

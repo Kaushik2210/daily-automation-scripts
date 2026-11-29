@@ -2537,6 +2537,15 @@
    0
   ]
  },
+ "text/template-renderer": {
+  "values": {
+   "template": "report-template.txt",
+   "data": "report-data.json"
+  },
+  "exit": [
+   0
+  ]
+ },
  "text/text-diff-viewer": {
   "values": {
    "old": "old-version.txt",
