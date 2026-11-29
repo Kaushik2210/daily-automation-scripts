@@ -37,7 +37,7 @@ steps:
     type_to_confirm: production   # the user must type this exact word
     run: ./deploy.sh ${env}
   - name: Tell the team
-    confirm: Post in #releases?
+    confirm: "Post in #releases?"       # quote text that contains a #
     optional: true                # may be skipped; a failure here doesn't stop the run
 ```
 
@@ -72,7 +72,7 @@ Release 1.4.0: 7 step(s)  [preview only, nothing will be run; add --apply]
 [6/7] Push to production
       would ask: Ready to deploy 1.4.0 to production?; run: ./deploy.sh production
 [7/7] Tell the team
-      would ask: Post the release note in  (optional)
+      would ask: Post the release note in #releases?  (optional)
 ```
 
 ## Notes
