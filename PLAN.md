@@ -338,7 +338,7 @@ Difficulty: easy on days 1-10, medium on days 11-20, more advanced on days 21-30
 - [x] 07. secret-rotation-reminder - Flag secrets older than a rotation window (devops)
 - [x] 08. ci-status-dashboard - Show CI status for many repos in one table (devops)
 - [x] 09. config-drift-detector - Compare config files across environments (devops)
-- [ ] 10. pr-changelog-builder - Build release notes from merged PRs (devops)
+- [x] 10. pr-changelog-builder - Build release notes from merged PRs (devops)
 
 ## Day 29 - Search and text tools
 - [ ] 01. language-detector - Guess the language of text with simple heuristics (text)

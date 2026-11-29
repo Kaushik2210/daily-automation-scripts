@@ -51,7 +51,7 @@ The table below is rebuilt by `python tools/update_index.py` from `PLAN.md` and 
 
 <!-- INDEX:START -->
 
-**Progress: 279/300 done**
+**Progress: 280/300 done**
 
 | Day | # | Script | Category | Source | Live |
 | --- | --- | --- | --- | --- | --- |
@@ -334,6 +334,7 @@ The table below is rebuilt by `python tools/update_index.py` from `PLAN.md` and 
 | 28 | 07 | secret-rotation-reminder | devops | [secret-rotation-reminder](scripts/devops/secret-rotation-reminder/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/secret-rotation-reminder/) |
 | 28 | 08 | ci-status-dashboard | devops | [ci-status-dashboard](scripts/devops/ci-status-dashboard/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/ci-status-dashboard/) |
 | 28 | 09 | config-drift-detector | devops | [config-drift-detector](scripts/devops/config-drift-detector/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/config-drift-detector/) |
+| 28 | 10 | pr-changelog-builder | devops | [pr-changelog-builder](scripts/devops/pr-changelog-builder/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/pr-changelog-builder/) |
 
 <!-- INDEX:END -->
 

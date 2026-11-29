@@ -414,6 +414,18 @@
    1
   ]
  },
+ "devops/pr-changelog-builder": {
+  "values": {
+   "saved": "gh-merged-prs.json",
+   "since": "2026-11-16",
+   "until": "2026-11-24",
+   "title": "v1.4.0",
+   "no_bots": true
+  },
+  "exit": [
+   0
+  ]
+ },
  "devops/release-tagger": {
   "values": {
    "log_file": "commits.txt",
