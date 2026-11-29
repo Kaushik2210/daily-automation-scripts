@@ -2437,6 +2437,17 @@
    0
   ]
  },
+ "text/markdown-site-builder": {
+  "values": {
+   "source": "site-src",
+   "output": "public",
+   "title": "Demo site",
+   "dry_run": true
+  },
+  "exit": [
+   0
+  ]
+ },
  "text/markdown-to-html": {
   "values": {
    "markdown": "meeting-notes.md",
