@@ -59,5 +59,5 @@ lang-samples.txt:22 unknown       0%  '12345 67890'
 ## Notes
 - This is a simple heuristic, not a trained model. It is reliable on a sentence or more, less so on
   short fragments, names or text that mixes several languages.
-- Closely related languages (Spanish and Portuguese, Danish and Swedish) are the hardest to separate.
+- Closely related languages (Spanish and Portuguese, Spanish and Italian) are the hardest to separate.
 - The word lists are plain text near the top of the script if you want to add a language.
