@@ -51,7 +51,7 @@ The table below is rebuilt by `python tools/update_index.py` from `PLAN.md` and 
 
 <!-- INDEX:START -->
 
-**Progress: 272/300 done**
+**Progress: 273/300 done**
 
 | Day | # | Script | Category | Source | Live |
 | --- | --- | --- | --- | --- | --- |
@@ -327,6 +327,7 @@ The table below is rebuilt by `python tools/update_index.py` from `PLAN.md` and 
 | 27 | 10 | dependency-vuln-checker | security | [dependency-vuln-checker](scripts/security/dependency-vuln-checker/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/security/dependency-vuln-checker/) |
 | 28 | 01 | compose-validator | devops | [compose-validator](scripts/devops/compose-validator/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/compose-validator/) |
 | 28 | 02 | k8s-manifest-linter | devops | [k8s-manifest-linter](scripts/devops/k8s-manifest-linter/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/k8s-manifest-linter/) |
+| 28 | 03 | terraform-plan-summarizer | devops | [terraform-plan-summarizer](scripts/devops/terraform-plan-summarizer/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/terraform-plan-summarizer/) |
 
 <!-- INDEX:END -->
 

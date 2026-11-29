@@ -382,6 +382,14 @@
    1
   ]
  },
+ "devops/terraform-plan-summarizer": {
+  "values": {
+   "plan": "tfplan.json"
+  },
+  "exit": [
+   0
+  ]
+ },
  "devops/webhook-receiver": {
   "values": {
    "action": "show",
