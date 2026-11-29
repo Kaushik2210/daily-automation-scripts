@@ -2360,6 +2360,16 @@
    0
   ]
  },
+ "text/duplicate-text-finder": {
+  "values": {
+   "paths": [
+    "dup-demo"
+   ]
+  },
+  "exit": [
+   1
+  ]
+ },
  "text/glossary-builder": {
   "values": {
    "notes": [
