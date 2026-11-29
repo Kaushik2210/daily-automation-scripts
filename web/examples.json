@@ -2546,6 +2546,17 @@
    0
   ]
  },
+ "text/tfidf-search": {
+  "values": {
+   "paths": [
+    "articles"
+   ],
+   "like": "articles/solar.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
  "text/whitespace-stripper": {
   "values": {
    "paths": [
