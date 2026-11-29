@@ -464,10 +464,10 @@
  "devops/uptime-monitor": {
   "values": {
    "report": "uptime-log.csv",
-   "since": "24h"
+   "min_uptime": "99"
   },
   "exit": [
-   0
+   1
   ]
  },
  "devops/webhook-receiver": {

@@ -31,19 +31,21 @@ python uptime_monitor.py --report uptime.csv --since 7d --min-uptime 99.9
 - `--min-uptime 99.9` makes the exit code 1 if any URL falls below that percentage.
 
 ## Example
-`--report uptime-log.csv --since 24h`
+`--report uptime-log.csv --min-uptime 99`
 
 ```
 https://example.com/health
-  100.00% up   97 checks, 0 failed   avg 139 ms, p95 123 ms   2026-11-26 19:45 to 2026-11-27 19:45
+  100.00% up   144 checks, 0 failed   avg 137 ms, p95 123 ms   2026-11-26 08:00 to 2026-11-27 19:45
   no outages
 https://api.example.com/ping
-  100.00% up   97 checks, 0 failed   avg 193 ms, p95 178 ms   2026-11-26 19:45 to 2026-11-27 19:45
-  no outages
+  95.83% up   144 checks, 6 failed   avg 200 ms, p95 179 ms   2026-11-26 08:00 to 2026-11-27 19:45
+  outage 2026-11-26 18:00 to 19:30  (1h 30m, 6 failed check(s))
 https://shop.example.com/
-  96.91% up   97 checks, 3 failed   avg 369 ms, p95 299 ms   2026-11-26 19:45 to 2026-11-27 19:45
+  97.92% up   144 checks, 3 failed   avg 369 ms, p95 298 ms   2026-11-26 08:00 to 2026-11-27 19:45
   outage 2026-11-27 06:30 to 07:00  (30m 0s, 2 failed check(s))
   outage 2026-11-27 14:00 to 14:15  (15m 0s, 1 failed check(s))
+https://api.example.com/ping is below the 99% target.
+https://shop.example.com/ is below the 99% target.
 ```
 
 ## Notes
