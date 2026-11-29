@@ -280,6 +280,27 @@
    1
   ]
  },
+ "devops/config-drift-detector": {
+  "values": {
+   "files": [
+    "app-dev.env",
+    "app-staging.env",
+    "app-prod.env"
+   ],
+   "labels": [
+    "dev",
+    "staging",
+    "prod"
+   ],
+   "ignore": [
+    "APP_ENV",
+    "LOG_LEVEL"
+   ]
+  },
+  "exit": [
+   1
+  ]
+ },
  "devops/cron-explainer": {
   "values": {
    "file": "crontab.txt",
