@@ -280,6 +280,17 @@
    0
   ]
  },
+ "devops/db-backup-runner": {
+  "values": {
+   "sqlite": "shop.db",
+   "dest": "backups-out",
+   "keep": "3",
+   "stamp": "20261128-120000"
+  },
+  "exit": [
+   0
+  ]
+ },
  "devops/deploy-runner": {
   "values": {
    "checklist": "deploy-checklist.yml"

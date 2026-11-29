@@ -51,7 +51,7 @@ The table below is rebuilt by `python tools/update_index.py` from `PLAN.md` and 
 
 <!-- INDEX:START -->
 
-**Progress: 275/300 done**
+**Progress: 276/300 done**
 
 | Day | # | Script | Category | Source | Live |
 | --- | --- | --- | --- | --- | --- |
@@ -330,6 +330,7 @@ The table below is rebuilt by `python tools/update_index.py` from `PLAN.md` and 
 | 28 | 03 | terraform-plan-summarizer | devops | [terraform-plan-summarizer](scripts/devops/terraform-plan-summarizer/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/terraform-plan-summarizer/) |
 | 28 | 04 | deploy-runner | devops | [deploy-runner](scripts/devops/deploy-runner/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/deploy-runner/) |
 | 28 | 05 | uptime-monitor | devops | [uptime-monitor](scripts/devops/uptime-monitor/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/uptime-monitor/) |
+| 28 | 06 | db-backup-runner | devops | [db-backup-runner](scripts/devops/db-backup-runner/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/db-backup-runner/) |
 
 <!-- INDEX:END -->
 
