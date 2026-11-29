@@ -2382,6 +2382,17 @@
    0
   ]
  },
+ "text/language-detector": {
+  "values": {
+   "files": [
+    "lang-samples.txt"
+   ],
+   "per_line": true
+  },
+  "exit": [
+   1
+  ]
+ },
  "text/line-deduper": {
   "values": {
    "file": "notes.txt",

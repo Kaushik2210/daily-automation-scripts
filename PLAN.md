@@ -341,7 +341,7 @@ Difficulty: easy on days 1-10, medium on days 11-20, more advanced on days 21-30
 - [x] 10. pr-changelog-builder - Build release notes from merged PRs (devops)
 
 ## Day 29 - Search and text tools
-- [ ] 01. language-detector - Guess the language of text with simple heuristics (text)
+- [x] 01. language-detector - Guess the language of text with simple heuristics (text)
 - [ ] 02. markdown-site-builder - Build a tiny static site from markdown (text)
 - [ ] 03. note-search-index - Build and query a full-text index of notes (text)
 - [ ] 04. tfidf-search - Rank documents against a query with TF-IDF (text)
