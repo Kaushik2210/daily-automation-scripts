@@ -1666,6 +1666,20 @@
    0
   ]
  },
+ "pdf-docs/pdf-search-indexer": {
+  "values": {
+   "paths": [
+    "report.pdf",
+    "handbook.pdf",
+    "scan_0001.pdf",
+    "scan_0002.pdf"
+   ],
+   "query": "invoice"
+  },
+  "exit": [
+   0
+  ]
+ },
  "pdf-docs/pdf-splitter": {
   "values": {
    "file": "handbook.pdf",
