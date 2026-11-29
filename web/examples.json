@@ -315,6 +315,16 @@
    1
   ]
  },
+ "devops/k8s-manifest-linter": {
+  "values": {
+   "paths": [
+    "k8s-app.yaml"
+   ]
+  },
+  "exit": [
+   1
+  ]
+ },
  "devops/latency-benchmark": {
   "values": {
    "summarise": "latencies.txt",

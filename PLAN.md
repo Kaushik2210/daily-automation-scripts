@@ -330,7 +330,7 @@ Difficulty: easy on days 1-10, medium on days 11-20, more advanced on days 21-30
 
 ## Day 28 - Deployment tooling
 - [x] 01. compose-validator - Validate docker-compose files and common mistakes (devops)
-- [ ] 02. k8s-manifest-linter - Lint Kubernetes manifests for missing limits and probes (devops)
+- [x] 02. k8s-manifest-linter - Lint Kubernetes manifests for missing limits and probes (devops)
 - [ ] 03. terraform-plan-summarizer - Summarize terraform plan JSON output (devops)
 - [ ] 04. deploy-runner - Run a deploy checklist with confirmations (devops)
 - [ ] 05. uptime-monitor - Monitor URLs and log uptime percentage (devops)
