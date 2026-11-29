@@ -2374,6 +2374,18 @@
    0
   ]
  },
+ "text/changelog-merger": {
+  "values": {
+   "files": [
+    "changelog-api.md",
+    "changelog-web.md",
+    "changelog-cli.md"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
  "text/duplicate-text-finder": {
   "values": {
    "paths": [

@@ -350,7 +350,7 @@ Difficulty: easy on days 1-10, medium on days 11-20, more advanced on days 21-30
 - [x] 07. template-renderer - Render text templates from JSON or YAML data (text)
 - [x] 08. pdf-search-indexer - Search across a folder of PDFs by keyword (pdf-docs)
 - [x] 09. meeting-notes-formatter - Turn raw notes into structured meeting minutes (text)
-- [ ] 10. changelog-merger - Merge several changelogs into one release file (text)
+- [x] 10. changelog-merger - Merge several changelogs into one release file (text)
 
 ## Day 30 - Capstone
 - [ ] 01. script-launcher - Menu to browse and run scripts from this repo (devops)
