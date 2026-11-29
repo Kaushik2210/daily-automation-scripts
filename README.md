@@ -51,7 +51,7 @@ The table below is rebuilt by `python tools/update_index.py` from `PLAN.md` and 
 
 <!-- INDEX:START -->
 
-**Progress: 277/300 done**
+**Progress: 278/300 done**
 
 | Day | # | Script | Category | Source | Live |
 | --- | --- | --- | --- | --- | --- |
@@ -332,6 +332,7 @@ The table below is rebuilt by `python tools/update_index.py` from `PLAN.md` and 
 | 28 | 05 | uptime-monitor | devops | [uptime-monitor](scripts/devops/uptime-monitor/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/uptime-monitor/) |
 | 28 | 06 | db-backup-runner | devops | [db-backup-runner](scripts/devops/db-backup-runner/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/db-backup-runner/) |
 | 28 | 07 | secret-rotation-reminder | devops | [secret-rotation-reminder](scripts/devops/secret-rotation-reminder/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/secret-rotation-reminder/) |
+| 28 | 08 | ci-status-dashboard | devops | [ci-status-dashboard](scripts/devops/ci-status-dashboard/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/ci-status-dashboard/) |
 
 <!-- INDEX:END -->
 

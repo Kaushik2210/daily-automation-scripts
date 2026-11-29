@@ -262,6 +262,16 @@
    1
   ]
  },
+ "devops/ci-status-dashboard": {
+  "values": {
+   "saved": "gh-actions-runs.json",
+   "now": "2026-11-28T12:00:00Z",
+   "links": true
+  },
+  "exit": [
+   1
+  ]
+ },
  "devops/compose-validator": {
   "values": {
    "file": "compose-broken.yml"
