@@ -64,7 +64,7 @@ compose-broken.yml: 5 error(s), 9 warning(s), 6 suggestion(s)
     fix: use ${VARIABLE} with an .env file, or Docker secrets
 
 [WARNING] api: image 'api:latest' isn't pinned to a version
-    fix: use a specific tag such as postgres:16.3
+    fix: pin an exact tag, for example api:<version>
 
 [WARNING] api: publishes PostgreSQL (port 5432) on every network interface
     fix: bind it to localhost: "127.0.0.1:5432:5432"
@@ -73,7 +73,7 @@ compose-broken.yml: 5 error(s), 9 warning(s), 6 suggestion(s)
     fix: bind it to localhost: "127.0.0.1:5432:5432"
 
 [WARNING] web: image 'nginx' isn't pinned to a version
-    fix: use a specific tag such as postgres:16.3
+    fix: pin an exact tag, for example nginx:<version>
 
 [WARNING] web: mounts the Docker socket, which gives the container control of the host
     fix: avoid it, or use a socket proxy

@@ -77,8 +77,9 @@ def check_service(name, svc, services, declared_volumes, declared_networks):
     if image:
         tag = str(image).split("@")[0].rsplit("/", 1)[-1]
         if "@sha256:" not in str(image) and (":" not in tag or tag.endswith(":latest")):
+            repo = str(image).split("@")[0].removesuffix(":latest")
             found.append(issue("warning", name, f"image '{image}' isn't pinned to a version",
-                               "use a specific tag such as postgres:16.3"))
+                               f"pin an exact tag, for example {repo}:<version>"))
     if svc.get("privileged") is True:
         found.append(issue("warning", name, "runs privileged, with almost full access to the host",
                            "drop privileged and add only the capabilities you need"))
