@@ -112,13 +112,23 @@ def render(report, reveal, fmt):
         if not entries:
             return
         lines.append(f"\n{title} ({len(entries)})")
-        width = max(len(e["key"]) for e in entries)
-        cell = max([len(label) for label in labels] + [8])
-        lines.append(f"  {'':<{width}}  " + "  ".join(f"{label:<{cell}}" for label in labels))
+        grid = []
         for e in entries:
             cells = [mask(e["key"], e["values"][label], reveal) if label in e["values"] else "-"
                      for label in labels]
-            lines.append(f"  {e['key']:<{width}}  " + "  ".join(f"{c[:28]:<{cell}}" for c in cells))
+            cells = [c if len(c) <= 30 else c[:29] + "~" for c in cells]
+            real = {e["values"][label] for label in labels if label in e["values"]}
+            note = ("  (secret values differ)" if len(real) > 1 and len(set(cells)) < len(real)
+                    else "")
+            grid.append((e["key"], cells, note))
+        key_width = max(len(key) for key, _, _ in grid)
+        widths = [max(len(label), *(len(cells[i]) for _, cells, _ in grid))
+                  for i, label in enumerate(labels)]
+        header = "  ".join(f"{label:<{w}}" for label, w in zip(labels, widths, strict=True))
+        lines.append(f"  {'':<{key_width}}  {header}".rstrip())
+        for key, cells, note in grid:
+            row = "  ".join(f"{c:<{w}}" for c, w in zip(cells, widths, strict=True))
+            lines.append(f"  {key:<{key_width}}  {row}".rstrip() + note)
 
     table("MISSING FROM SOME ENVIRONMENTS (a dash means the key is absent)", report["missing"])
     table("DIFFERENT VALUES", report["different"])
@@ -126,7 +136,7 @@ def render(report, reveal, fmt):
     drift = len(report["missing"]) + len(report["different"])
     head = (f"Compared {len(labels)} environments ({', '.join(labels)}): {drift} drifting key(s), "
             f"{len(report['ignored'])} ignored, {report['same']} identical.")
-    return head + "\n".join(lines)
+    return head + "\n" + "\n".join(lines)
 
 
 def main(argv=None):

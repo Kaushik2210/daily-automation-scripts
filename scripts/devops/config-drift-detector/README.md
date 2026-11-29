@@ -37,23 +37,24 @@ python config_drift_detector.py dev.env prod.env --exit-zero            # report
 
 ```
 Compared 3 environments (dev, staging, prod): 7 drifting key(s), 2 ignored, 0 identical.
+
 MISSING FROM SOME ENVIRONMENTS (a dash means the key is absent) (3)
-                        dev       staging   prod    
-  DEBUG                 -         -         true    
-  FEATURE_NEW_CHECKOUT  true      true      -       
-  SENTRY_DSN            -         ***       ***     
+                        dev   staging  prod
+  DEBUG                 -     -        true
+  FEATURE_NEW_CHECKOUT  true  true     -
+  SENTRY_DSN            -     ***      ***
 
 DIFFERENT VALUES (4)
-                  dev       staging   prod    
-  CACHE_TTL       60        300       300     
-  DATABASE_URL    postgres://dev:***@localhost  postgres://app:***@db-stagin  postgres://app:***@db-prod:5
-  MAX_UPLOAD_MB   10        10        25      
-  STRIPE_API_KEY  ***       ***       ***     
+                  dev                             staging                         prod
+  CACHE_TTL       60                              300                             300
+  DATABASE_URL    postgres://dev:***@localhost:~  postgres://app:***@db-staging~  postgres://app:***@db-prod:54~
+  MAX_UPLOAD_MB   10                              10                              25
+  STRIPE_API_KEY  ***                             ***                             ***  (secret values differ)
 
 DIFFERENCES YOU CHOSE TO IGNORE (2)
-             dev       staging   prod    
-  APP_ENV    development  staging   production
-  LOG_LEVEL  debug     info      warning
+             dev          staging  prod
+  APP_ENV    development  staging  production
+  LOG_LEVEL  debug        info     warning
 ```
 
 ## Notes
