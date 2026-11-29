@@ -401,6 +401,15 @@
    1
   ]
  },
+ "devops/secret-rotation-reminder": {
+  "values": {
+   "inventory": "secrets-inventory.csv",
+   "today": "2026-11-28"
+  },
+  "exit": [
+   1
+  ]
+ },
  "devops/terraform-plan-summarizer": {
   "values": {
    "plan": "tfplan.json"
