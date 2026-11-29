@@ -2489,6 +2489,14 @@
    0
   ]
  },
+ "text/meeting-notes-formatter": {
+  "values": {
+   "notes": "raw-meeting.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
  "text/note-search-index": {
   "values": {
    "paths": [
