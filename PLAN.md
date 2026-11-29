@@ -333,7 +333,7 @@ Difficulty: easy on days 1-10, medium on days 11-20, more advanced on days 21-30
 - [x] 02. k8s-manifest-linter - Lint Kubernetes manifests for missing limits and probes (devops)
 - [x] 03. terraform-plan-summarizer - Summarize terraform plan JSON output (devops)
 - [x] 04. deploy-runner - Run a deploy checklist with confirmations (devops)
-- [ ] 05. uptime-monitor - Monitor URLs and log uptime percentage (devops)
+- [x] 05. uptime-monitor - Monitor URLs and log uptime percentage (devops)
 - [ ] 06. db-backup-runner - Dump and rotate SQLite or Postgres backups (devops)
 - [ ] 07. secret-rotation-reminder - Flag secrets older than a rotation window (devops)
 - [ ] 08. ci-status-dashboard - Show CI status for many repos in one table (devops)

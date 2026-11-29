@@ -398,6 +398,15 @@
    0
   ]
  },
+ "devops/uptime-monitor": {
+  "values": {
+   "report": "uptime-log.csv",
+   "since": "24h"
+  },
+  "exit": [
+   0
+  ]
+ },
  "devops/webhook-receiver": {
   "values": {
    "action": "show",
