@@ -280,6 +280,14 @@
    0
   ]
  },
+ "devops/deploy-runner": {
+  "values": {
+   "checklist": "deploy-checklist.yml"
+  },
+  "exit": [
+   0
+  ]
+ },
  "devops/docker-image-reporter": {
   "values": {
    "source": "docker-images.jsonl",
