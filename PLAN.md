@@ -346,7 +346,7 @@ Difficulty: easy on days 1-10, medium on days 11-20, more advanced on days 21-30
 - [x] 03. note-search-index - Build and query a full-text index of notes (text)
 - [x] 04. tfidf-search - Rank documents against a query with TF-IDF (text)
 - [x] 05. duplicate-text-finder - Find near-duplicate paragraphs across files (text)
-- [ ] 06. regex-tester - Test regexes against samples with highlights (text)
+- [x] 06. regex-tester - Test regexes against samples with highlights (text)
 - [ ] 07. template-renderer - Render text templates from JSON or YAML data (text)
 - [ ] 08. pdf-search-indexer - Search across a folder of PDFs by keyword (pdf-docs)
 - [ ] 09. meeting-notes-formatter - Turn raw notes into structured meeting minutes (text)

@@ -2505,6 +2505,17 @@
    1
   ]
  },
+ "text/regex-tester": {
+  "values": {
+   "pattern": "^ERROR (?P<date>\\d{4}-\\d{2}-\\d{2}) (.+)$",
+   "text": "INFO 2026-11-03 started\nERROR 2026-11-03 disk almost full\nINFO 2026-11-04 cleaned up\nERROR 2026-11-05 backup timed out",
+   "flags": "m",
+   "replace": "\\g<date>: \\2"
+  },
+  "exit": [
+   0
+  ]
+ },
  "text/slugify-text": {
   "values": {
    "text": [
