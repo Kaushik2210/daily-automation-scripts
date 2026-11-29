@@ -2465,6 +2465,17 @@
    0
   ]
  },
+ "text/note-search-index": {
+  "values": {
+   "paths": [
+    "notes-corpus"
+   ],
+   "query": "water -bread"
+  },
+  "exit": [
+   0
+  ]
+ },
  "text/readability-scorer": {
   "values": {
    "files": [
