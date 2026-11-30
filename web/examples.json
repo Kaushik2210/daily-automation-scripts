@@ -2101,6 +2101,17 @@
    0
   ]
  },
+ "system/job-scheduler": {
+  "values": {
+   "config": "schedule.json",
+   "simulate": true,
+   "start": "2026-11-30 00:00",
+   "until": "2026-12-01 00:00"
+  },
+  "exit": [
+   0
+  ]
+ },
  "system/large-file-finder": {
   "values": {
    "folder": ".",

@@ -354,7 +354,7 @@ Difficulty: easy on days 1-10, medium on days 11-20, more advanced on days 21-30
 
 ## Day 30 - Capstone
 - [x] 01. script-launcher - Menu to browse and run scripts from this repo (devops)
-- [ ] 02. job-scheduler - Run scripts on a schedule from a config file (system)
+- [x] 02. job-scheduler - Run scripts on a schedule from a config file (system)
 - [ ] 03. config-manager - Read and write shared script settings in one config (devops)
 - [ ] 04. plugin-loader - Load small plugins from a folder and run them (devops)
 - [ ] 05. job-queue - File-based job queue with retries (devops)
