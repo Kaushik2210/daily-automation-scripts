@@ -444,6 +444,14 @@
    1
   ]
  },
+ "devops/script-launcher": {
+  "values": {
+   "root": "mini-repo"
+  },
+  "exit": [
+   0
+  ]
+ },
  "devops/secret-rotation-reminder": {
   "values": {
    "inventory": "secrets-inventory.csv",

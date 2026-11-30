@@ -51,7 +51,7 @@ The table below is rebuilt by `python tools/update_index.py` from `PLAN.md` and 
 
 <!-- INDEX:START -->
 
-**Progress: 290/300 done**
+**Progress: 291/300 done**
 
 | Day | # | Script | Category | Source | Live |
 | --- | --- | --- | --- | --- | --- |
@@ -345,6 +345,7 @@ The table below is rebuilt by `python tools/update_index.py` from `PLAN.md` and 
 | 29 | 08 | pdf-search-indexer | pdf-docs | [pdf-search-indexer](scripts/pdf-docs/pdf-search-indexer/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/pdf-docs/pdf-search-indexer/) |
 | 29 | 09 | meeting-notes-formatter | text | [meeting-notes-formatter](scripts/text/meeting-notes-formatter/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/text/meeting-notes-formatter/) |
 | 29 | 10 | changelog-merger | text | [changelog-merger](scripts/text/changelog-merger/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/text/changelog-merger/) |
+| 30 | 01 | script-launcher | devops | [script-launcher](scripts/devops/script-launcher/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/script-launcher/) |
 
 <!-- INDEX:END -->
 
