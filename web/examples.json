@@ -301,6 +301,15 @@
    1
   ]
  },
+ "devops/config-manager": {
+  "values": {
+   "config": "settings.json",
+   "schema": "settings-schema.json"
+  },
+  "exit": [
+   0
+  ]
+ },
  "devops/cron-explainer": {
   "values": {
    "file": "crontab.txt",
