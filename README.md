@@ -51,7 +51,7 @@ The table below is rebuilt by `python tools/update_index.py` from `PLAN.md` and 
 
 <!-- INDEX:START -->
 
-**Progress: 297/300 done**
+**Progress: 298/300 done**
 
 | Day | # | Script | Category | Source | Live |
 | --- | --- | --- | --- | --- | --- |
@@ -352,6 +352,7 @@ The table below is rebuilt by `python tools/update_index.py` from `PLAN.md` and 
 | 30 | 05 | job-queue | devops | [job-queue](scripts/devops/job-queue/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/job-queue/) |
 | 30 | 06 | daily-digest | notion-productivity | [daily-digest](scripts/notion-productivity/daily-digest/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/notion-productivity/daily-digest/) |
 | 30 | 07 | dashboard-cli | system | [dashboard-cli](scripts/system/dashboard-cli/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/system/dashboard-cli/) |
+| 30 | 08 | project-scaffolder | devops | [project-scaffolder](scripts/devops/project-scaffolder/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/project-scaffolder/) |
 
 <!-- INDEX:END -->
 

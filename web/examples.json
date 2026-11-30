@@ -455,6 +455,17 @@
    0
   ]
  },
+ "devops/project-scaffolder": {
+  "values": {
+   "template": "python-cli",
+   "name": "Photo Sorter",
+   "author": "Ada Lovelace",
+   "output": "photo-sorter"
+  },
+  "exit": [
+   0
+  ]
+ },
  "devops/release-tagger": {
   "values": {
    "log_file": "commits.txt",
