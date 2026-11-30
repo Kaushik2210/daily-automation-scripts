@@ -357,7 +357,7 @@ Difficulty: easy on days 1-10, medium on days 11-20, more advanced on days 21-30
 - [x] 02. job-scheduler - Run scripts on a schedule from a config file (system)
 - [x] 03. config-manager - Read and write shared script settings in one config (devops)
 - [x] 04. plugin-loader - Load small plugins from a folder and run them (devops)
-- [ ] 05. job-queue - File-based job queue with retries (devops)
+- [x] 05. job-queue - File-based job queue with retries (devops)
 - [ ] 06. daily-digest - Combine weather, git, tasks and feeds into one digest (notion-productivity)
 - [ ] 07. dashboard-cli - Terminal dashboard of disk, tasks and repo status (system)
 - [ ] 08. project-scaffolder - Scaffold new projects from templates (devops)

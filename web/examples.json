@@ -374,6 +374,18 @@
    1
   ]
  },
+ "devops/job-queue": {
+  "values": {
+   "queue": "queue",
+   "add": "python resize.py photo1.jpg",
+   "retries": 3,
+   "delay": 10,
+   "now": "2026-11-30 10:00:00"
+  },
+  "exit": [
+   0
+  ]
+ },
  "devops/k8s-manifest-linter": {
   "values": {
    "paths": [
