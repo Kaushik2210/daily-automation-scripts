@@ -67,7 +67,7 @@ def measure(path: Path) -> tuple[int, float]:
                     newest = max(newest, info.st_mtime)
                     if entry.is_dir(follow_symlinks=False):
                         stack.append(Path(entry.path))
-                    else:
+                    elif entry.is_file(follow_symlinks=False):  # links add nothing worth counting
                         total += info.st_size
         except OSError:
             continue
