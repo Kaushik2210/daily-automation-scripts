@@ -1383,6 +1383,22 @@
    0
   ]
  },
+ "notion-productivity/daily-digest": {
+  "values": {
+   "weather_file": "digest-weather.json",
+   "git_log_file": [
+    "digest-git-log.txt"
+   ],
+   "tasks": "digest-tasks.md",
+   "feed": [
+    "feed.xml"
+   ],
+   "date": "2026-11-30"
+  },
+  "exit": [
+   0
+  ]
+ },
  "notion-productivity/expense-logger": {
   "values": {
    "action": "summary",
