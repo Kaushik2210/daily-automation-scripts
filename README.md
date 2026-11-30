@@ -51,7 +51,7 @@ The table below is rebuilt by `python tools/update_index.py` from `PLAN.md` and 
 
 <!-- INDEX:START -->
 
-**Progress: 293/300 done**
+**Progress: 294/300 done**
 
 | Day | # | Script | Category | Source | Live |
 | --- | --- | --- | --- | --- | --- |
@@ -348,6 +348,7 @@ The table below is rebuilt by `python tools/update_index.py` from `PLAN.md` and 
 | 30 | 01 | script-launcher | devops | [script-launcher](scripts/devops/script-launcher/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/script-launcher/) |
 | 30 | 02 | job-scheduler | system | [job-scheduler](scripts/system/job-scheduler/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/system/job-scheduler/) |
 | 30 | 03 | config-manager | devops | [config-manager](scripts/devops/config-manager/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/config-manager/) |
+| 30 | 04 | plugin-loader | devops | [plugin-loader](scripts/devops/plugin-loader/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/plugin-loader/) |
 
 <!-- INDEX:END -->
 
