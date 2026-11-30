@@ -359,7 +359,7 @@ Difficulty: easy on days 1-10, medium on days 11-20, more advanced on days 21-30
 - [x] 04. plugin-loader - Load small plugins from a folder and run them (devops)
 - [x] 05. job-queue - File-based job queue with retries (devops)
 - [x] 06. daily-digest - Combine weather, git, tasks and feeds into one digest (notion-productivity)
-- [ ] 07. dashboard-cli - Terminal dashboard of disk, tasks and repo status (system)
+- [x] 07. dashboard-cli - Terminal dashboard of disk, tasks and repo status (system)
 - [ ] 08. project-scaffolder - Scaffold new projects from templates (devops)
 - [ ] 09. workspace-cleaner - Clean build caches and junk across projects (files)
 - [ ] 10. index-validator - Validate that PLAN.md, folders and README index agree (devops)
