@@ -848,6 +848,15 @@
    0
   ]
  },
+ "files/workspace-cleaner": {
+  "values": {
+   "root": "workspace",
+   "include": "deps,venv"
+  },
+  "exit": [
+   0
+  ]
+ },
  "files/zip-archiver": {
   "values": {
    "sources": [
