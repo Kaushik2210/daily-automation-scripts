@@ -51,7 +51,7 @@ The table below is rebuilt by `python tools/update_index.py` from `PLAN.md` and 
 
 <!-- INDEX:START -->
 
-**Progress: 299/300 done**
+**Progress: 300/300 done**
 
 | Day | # | Script | Category | Source | Live |
 | --- | --- | --- | --- | --- | --- |
@@ -354,6 +354,7 @@ The table below is rebuilt by `python tools/update_index.py` from `PLAN.md` and 
 | 30 | 07 | dashboard-cli | system | [dashboard-cli](scripts/system/dashboard-cli/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/system/dashboard-cli/) |
 | 30 | 08 | project-scaffolder | devops | [project-scaffolder](scripts/devops/project-scaffolder/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/project-scaffolder/) |
 | 30 | 09 | workspace-cleaner | files | [workspace-cleaner](scripts/files/workspace-cleaner/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/files/workspace-cleaner/) |
+| 30 | 10 | index-validator | devops | [index-validator](scripts/devops/index-validator/) | [Try it](https://kaushik2210.github.io/daily-automation-scripts/tools/devops/index-validator/) |
 
 <!-- INDEX:END -->
 

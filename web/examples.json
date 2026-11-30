@@ -374,6 +374,14 @@
    1
   ]
  },
+ "devops/index-validator": {
+  "values": {
+   "root": "mini-repo"
+  },
+  "exit": [
+   1
+  ]
+ },
  "devops/job-queue": {
   "values": {
    "queue": "queue",

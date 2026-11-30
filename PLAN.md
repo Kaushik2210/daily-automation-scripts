@@ -362,4 +362,4 @@ Difficulty: easy on days 1-10, medium on days 11-20, more advanced on days 21-30
 - [x] 07. dashboard-cli - Terminal dashboard of disk, tasks and repo status (system)
 - [x] 08. project-scaffolder - Scaffold new projects from templates (devops)
 - [x] 09. workspace-cleaner - Clean build caches and junk across projects (files)
-- [ ] 10. index-validator - Validate that PLAN.md, folders and README index agree (devops)
+- [x] 10. index-validator - Validate that PLAN.md, folders and README index agree (devops)
