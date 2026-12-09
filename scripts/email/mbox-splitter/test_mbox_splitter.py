@@ -57,7 +57,8 @@ def test_month_of_uses_date_header_then_from_line_then_unknown():
     dated = mailbox.mboxMessage(
         "From a@x.test Mon Sep 01 08:00:00 2026\nDate: Tue, 01 Sep 2026 08:00:00 +0000\n\nx")
     assert ms.month_of(dated) == "2026-09"
-    undated = mailbox.mboxMessage("From a@x.test Fri Nov 06 10:00:00 2026\nSubject: x\n\ny")
+    undated = mailbox.mboxMessage("Subject: x\n\ny")
+    undated.set_from("a@x.test Fri Nov 06 10:00:00 2026")  # a plain string would use today's date
     assert ms.month_of(undated) == "2026-11"
 
 
