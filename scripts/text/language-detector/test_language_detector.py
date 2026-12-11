@@ -107,3 +107,21 @@ def test_cli_errors(tmp_path, capsys):
     for argv in ([], ["--text", "x", "a.txt"], ["--text", "hello", "--top", "0"]):
         with pytest.raises(SystemExit):
             ld.main(argv)
+
+
+def test_output_survives_a_narrow_console_encoding(tmp_path, monkeypatch):
+    import io
+    import sys
+
+    from language_detector import main as run
+
+    source = tmp_path / "a.txt"
+    source.write_text(
+        "The snow ☃ is falling on the hills and the weather is cold today.\n",
+        encoding="utf-8",
+    )
+    raw = io.BytesIO()
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(raw, encoding="cp1252"))
+    run([str(source)])
+    sys.stdout.flush()
+    assert b"?" in raw.getvalue()

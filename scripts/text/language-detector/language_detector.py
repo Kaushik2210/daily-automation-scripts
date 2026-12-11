@@ -122,6 +122,9 @@ def detect(text, top=3):
 
 
 def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        # a Windows console or pipe can't encode every character
+        sys.stdout.reconfigure(errors="replace")
     parser = argparse.ArgumentParser(description="Guess the language of some text.")
     parser.add_argument("files", nargs="*", type=Path, help="text files to check")
     parser.add_argument("--text", help="check this text instead")
