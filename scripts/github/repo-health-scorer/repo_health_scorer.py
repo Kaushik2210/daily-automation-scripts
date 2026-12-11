@@ -112,7 +112,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Score a repository folder's health.")
     parser.add_argument("folder", type=Path, nargs="?", default=Path("."))
     parser.add_argument("--git", action="store_true", help="also score the last commit's age")
-    parser.add_argument("--min-score", type=int, default=60, help="exit with 1 below this % (60)")
+    parser.add_argument("--min-score", type=int, default=60, help="exit with 1 below this %% (60)")
     args = parser.parse_args(argv)
     if not args.folder.is_dir():
         parser.error(f"not a folder: {args.folder}")

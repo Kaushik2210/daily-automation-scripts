@@ -113,3 +113,13 @@ def test_git_activity(tmp_path, capsys, monkeypatch):
     plain = make(tmp_path / "plain", {"a.py": "x"})
     rhs.main([str(plain), "--git", "--min-score", "0"])
     assert "No git history found" in capsys.readouterr().out
+
+
+def test_help_prints_without_crashing(capsys):
+    import pytest
+    from repo_health_scorer import main as run
+
+    with pytest.raises(SystemExit) as stop:
+        run(["--help"])
+    assert stop.value.code == 0
+    assert "--min-score" in capsys.readouterr().out
