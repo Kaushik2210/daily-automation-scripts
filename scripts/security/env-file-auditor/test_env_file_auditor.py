@@ -42,3 +42,15 @@ def test_cli_exit_codes(tmp_path, capsys):
     good.write_text("TOKEN=\n")
     assert main([str(good)]) == 1
     assert "is empty" in capsys.readouterr().out
+
+
+def test_non_utf8_input_gives_a_clear_error(tmp_path, capsys):
+    import pytest
+    from env_file_auditor import main as run
+
+    bad = tmp_path / "bad.env"
+    bad.write_bytes(b"name,city\nJos\xe9,M\xfcnchen\n")
+    with pytest.raises(SystemExit) as stop:
+        run([str(bad)])
+    assert stop.value.code == 2
+    assert "UTF-8" in capsys.readouterr().err
