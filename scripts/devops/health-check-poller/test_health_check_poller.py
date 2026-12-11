@@ -85,3 +85,13 @@ def test_cli_errors(tmp_path):
         hcp.main(["--summarise", str(tmp_path / "none.csv")])
     with pytest.raises(SystemExit):
         hcp.main(["http://x", "--count", "0"])
+
+
+def test_something_that_is_not_a_url_gives_a_clear_error(capsys):
+    import pytest
+    from health_check_poller import main as run
+
+    with pytest.raises(SystemExit) as stop:
+        run(["example.com"])
+    assert stop.value.code == 2
+    assert "not an http(s) URL" in capsys.readouterr().err
