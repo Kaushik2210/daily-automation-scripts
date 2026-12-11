@@ -87,7 +87,10 @@ def main(argv=None):
     parser.add_argument("--workers", type=int, default=8, help="requests at the same time (8)")
     args = parser.parse_args(argv)
 
-    urls, invalid, dupes = plan(read_inputs(args.urls))
+    try:
+        urls, invalid, dupes = plan(read_inputs(args.urls))
+    except UnicodeDecodeError:
+        parser.error("a URL list file is not UTF-8 text (save it as UTF-8 and try again)")
     for line in invalid:
         print(f"SKIP  not an http(s) URL: {line}")
     if args.plan:

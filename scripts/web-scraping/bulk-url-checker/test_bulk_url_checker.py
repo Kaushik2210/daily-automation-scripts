@@ -81,3 +81,15 @@ def test_cli_plan_and_real_run(base, capsys):
     assert "2 checked, 2 ok, 0 broken." in capsys.readouterr().out
     assert bu.main([base + "/ok", base + "/missing"]) == 1
     assert "FAIL 404" in capsys.readouterr().out
+
+
+def test_non_utf8_input_gives_a_clear_error(tmp_path, capsys):
+    import pytest
+    from bulk_url_checker import main as run
+
+    bad = tmp_path / "bad.txt"
+    bad.write_bytes(b"name,city\nJos\xe9,M\xfcnchen\n")
+    with pytest.raises(SystemExit) as stop:
+        run([str(bad), "--plan"])
+    assert stop.value.code == 2
+    assert "UTF-8" in capsys.readouterr().err
