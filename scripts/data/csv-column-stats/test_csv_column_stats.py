@@ -32,3 +32,15 @@ def test_cli(tmp_path, capsys):
     out = capsys.readouterr().out
     assert "3 data row(s), 2 column(s)" in out
     assert "score  [number]" in out and "ada (2)" in out
+
+
+def test_non_utf8_input_gives_a_clear_error(tmp_path, capsys):
+    import pytest
+    from csv_column_stats import main as run
+
+    bad = tmp_path / "bad.csv"
+    bad.write_bytes(b"name,city\nJos\xe9,M\xfcnchen\n")
+    with pytest.raises(SystemExit) as stop:
+        run([str(bad)])
+    assert stop.value.code == 2
+    assert "UTF-8" in capsys.readouterr().err
