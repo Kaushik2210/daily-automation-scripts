@@ -124,3 +124,15 @@ def test_cli_plan_then_apply(server, tmp_path, capsys):
 def test_no_valid_urls(capsys):
     assert pd.main(["ftp://x/y"]) == 1
     assert "No valid" in capsys.readouterr().err
+
+
+def test_non_utf8_input_gives_a_clear_error(tmp_path, capsys):
+    import pytest
+    from parallel_downloader import main as run
+
+    bad = tmp_path / "bad.txt"
+    bad.write_bytes(b"name,city\nJos\xe9,M\xfcnchen\n")
+    with pytest.raises(SystemExit) as stop:
+        run([str(bad)])
+    assert stop.value.code == 2
+    assert "UTF-8" in capsys.readouterr().err
