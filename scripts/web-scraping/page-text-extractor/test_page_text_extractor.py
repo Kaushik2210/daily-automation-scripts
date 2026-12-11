@@ -65,3 +65,23 @@ def test_empty_page_and_missing_file(tmp_path, capsys):
     page.write_text("<script>x</script>")
     assert pte.main([str(page)]) == 1
     assert pte.main([str(tmp_path / "gone.html")]) == 1
+
+
+def test_output_survives_a_narrow_console_encoding(tmp_path, monkeypatch):
+    import io
+    import sys
+
+    from page_text_extractor import main as run
+
+    source = tmp_path / "page.html"
+    source.write_text(
+        "<html><body><article><p>Snow ☃ fell across the whole valley during "
+        "the night, and by morning every road was covered in it "
+        "☃.</p></article></body></html>",
+        encoding="utf-8",
+    )
+    raw = io.BytesIO()
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(raw, encoding="cp1252"))
+    run([str(source)])
+    sys.stdout.flush()
+    assert b"?" in raw.getvalue()
