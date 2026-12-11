@@ -80,3 +80,21 @@ def test_live_request_against_a_local_server(capsys):
         assert "x-demo" in capsys.readouterr().out
     finally:
         server.shutdown()
+
+
+def test_output_survives_a_narrow_console_encoding(tmp_path, monkeypatch):
+    import io
+    import sys
+
+    from header_inspector import main as run
+
+    source = tmp_path / "headers.txt"
+    source.write_text(
+        "HTTP/1.1 200 OK\nX-Weather: ☃\n",
+        encoding="utf-8",
+    )
+    raw = io.BytesIO()
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(raw, encoding="cp1252"))
+    run([str(source)])
+    sys.stdout.flush()
+    assert b"?" in raw.getvalue()
