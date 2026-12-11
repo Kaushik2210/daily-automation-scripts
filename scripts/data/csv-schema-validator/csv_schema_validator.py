@@ -141,7 +141,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if not args.csv.is_file():
         parser.error(f"not a file: {args.csv}")
-    header, rows = read_csv(args.csv)
+    try:
+        header, rows = read_csv(args.csv)
+    except UnicodeDecodeError:
+        parser.error(f"not UTF-8 text: {args.csv} (save it as UTF-8 and try again)")
     if not header:
         print("The CSV file is empty.", file=sys.stderr)
         return 1
