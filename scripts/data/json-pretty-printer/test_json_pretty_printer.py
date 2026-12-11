@@ -49,3 +49,15 @@ def test_missing_file_or_folder_gives_a_clear_error(tmp_path, capsys):
             run([str(target)])
         assert stop.value.code == 2
         assert "not a file" in capsys.readouterr().err
+
+
+def test_non_utf8_input_gives_a_clear_error(tmp_path, capsys):
+    import pytest
+    from json_pretty_printer import main as run
+
+    bad = tmp_path / "bad.json"
+    bad.write_bytes(b"name,city\nJos\xe9,M\xfcnchen\n")
+    with pytest.raises(SystemExit) as stop:
+        run([str(bad)])
+    assert stop.value.code == 2
+    assert "UTF-8" in capsys.readouterr().err
