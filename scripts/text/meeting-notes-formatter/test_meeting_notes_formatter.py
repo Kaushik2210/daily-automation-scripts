@@ -154,3 +154,22 @@ def test_errors(tmp_path, capsys):
     assert mnf.main([str(empty)]) == 1
     assert "The notes are empty." in capsys.readouterr().err
     assert mnf.main([str(empty), "--date", "24/11/2026"]) == 1
+
+
+def test_output_survives_a_narrow_console_encoding(tmp_path, monkeypatch):
+    import io
+    import sys
+
+    from meeting_notes_formatter import main as run
+
+    source = tmp_path / "notes.txt"
+    source.write_text(
+        "# Weekly sync ☃\n- Decided to ship on Friday ☃\n- TODO Sam: test it "
+        "☃\n",
+        encoding="utf-8",
+    )
+    raw = io.BytesIO()
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(raw, encoding="cp1252"))
+    run([str(source)])
+    sys.stdout.flush()
+    assert b"?" in raw.getvalue()

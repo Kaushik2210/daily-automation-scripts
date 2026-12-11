@@ -270,6 +270,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 
 def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        # a Windows console or pipe can't encode every character
+        sys.stdout.reconfigure(errors="replace")
     args = parse_args(argv)
     ref = None
     if args.date:
