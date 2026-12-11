@@ -140,3 +140,15 @@ def test_plan_makes_no_requests(capsys):
     assert rlf.main(["bad"]) == 1
     with pytest.raises(SystemExit):
         rlf.main(["https://a.org", "--rate", "0"])
+
+
+def test_non_utf8_input_gives_a_clear_error(tmp_path, capsys):
+    import pytest
+    from rate_limited_fetcher import main as run
+
+    bad = tmp_path / "bad.txt"
+    bad.write_bytes(b"name,city\nJos\xe9,M\xfcnchen\n")
+    with pytest.raises(SystemExit) as stop:
+        run([str(bad)])
+    assert stop.value.code == 2
+    assert "UTF-8" in capsys.readouterr().err
