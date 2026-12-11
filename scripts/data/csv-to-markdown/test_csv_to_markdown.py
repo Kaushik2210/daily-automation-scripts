@@ -22,3 +22,15 @@ def test_cli_with_delimiter_and_bom(tmp_path, capsys):
     f.write_text("﻿city;pop\nrome;3\n", encoding="utf-8")
     main([str(f), "--delimiter", ";"])
     assert capsys.readouterr().out.splitlines()[0] == "| city | pop |"
+
+
+def test_non_utf8_input_gives_a_clear_error(tmp_path, capsys):
+    import pytest
+    from csv_to_markdown import main as run
+
+    bad = tmp_path / "bad.csv"
+    bad.write_bytes(b"name,city\nJos\xe9,M\xfcnchen\n")
+    with pytest.raises(SystemExit) as stop:
+        run([str(bad)])
+    assert stop.value.code == 2
+    assert "UTF-8" in capsys.readouterr().err
