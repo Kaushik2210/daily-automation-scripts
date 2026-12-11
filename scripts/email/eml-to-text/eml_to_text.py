@@ -98,6 +98,9 @@ def free_path(folder, name):
 
 
 def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        # a Windows console or pipe can't encode every character
+        sys.stdout.reconfigure(errors="replace")
     parser = argparse.ArgumentParser(description="Convert .eml files to plain text.")
     parser.add_argument("paths", nargs="+", type=Path, help=".eml files or folders of them")
     parser.add_argument("--width", type=int, default=0, help="wrap the body at this width")

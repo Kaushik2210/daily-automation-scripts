@@ -83,3 +83,21 @@ def test_missing_input(tmp_path, capsys):
     assert et.main([str(tmp_path)]) == 1  # an empty folder has no .eml files
     assert et.main([str(tmp_path / "gone.eml")]) == 1
     assert "couldn't read" in capsys.readouterr().out
+
+
+def test_output_survives_a_narrow_console_encoding(tmp_path, monkeypatch):
+    import io
+    import sys
+
+    from eml_to_text import main as run
+
+    source = tmp_path / "mail.eml"
+    source.write_text(
+        "Subject: hi\nContent-Type: text/plain; charset=utf-8\n\nSnow ☃ today\n",
+        encoding="utf-8",
+    )
+    raw = io.BytesIO()
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(raw, encoding="cp1252"))
+    run([str(source)])
+    sys.stdout.flush()
+    assert b"?" in raw.getvalue()
