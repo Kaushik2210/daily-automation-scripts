@@ -64,6 +64,9 @@ def merge(sources, label=False):
 
 
 def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        # a Windows console or pipe can't encode every character
+        sys.stdout.reconfigure(errors="replace")
     parser = argparse.ArgumentParser(description="Merge logs in timestamp order.")
     parser.add_argument("files", nargs="+", type=Path, help="two or more log files")
     parser.add_argument("--label", action="store_true", help="prefix each line with its file name")

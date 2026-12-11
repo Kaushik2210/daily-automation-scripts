@@ -108,10 +108,13 @@ def main(argv=None):
     if not args.csv.is_file():
         parser.error(f"not a file: {args.csv}")
 
-    with args.csv.open(newline="", encoding="utf-8-sig") as handle:
-        reader = csv.reader(handle)
-        header = next(reader, [])
-        rows = [r for r in reader if r]
+    try:
+        with args.csv.open(newline="", encoding="utf-8-sig") as handle:
+            reader = csv.reader(handle)
+            header = next(reader, [])
+            rows = [r for r in reader if r]
+    except UnicodeDecodeError:
+        parser.error(f"not UTF-8 text: {args.csv} (save it as UTF-8 and try again)")
     if not header:
         print("The CSV file is empty.", file=sys.stderr)
         return 1

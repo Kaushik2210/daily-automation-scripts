@@ -83,6 +83,10 @@ def main(argv=None):
     if args.count < 1 or args.interval < 0:
         parser.error("--count must be at least 1 and --interval can't be negative")
 
+    for url in args.urls:
+        if not url.lower().startswith(("http://", "https://")):
+            parser.error(f"not an http(s) URL: {url}")
+
     rows = []
     if args.summarise:
         if not args.summarise.is_file():

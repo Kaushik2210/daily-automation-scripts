@@ -59,7 +59,10 @@ def main(argv=None):
     if not args.file.is_file():
         parser.error(f"not a file: {args.file}")
 
-    text = args.file.read_text(encoding="utf-8-sig")
+    try:
+        text = args.file.read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError:
+        parser.error(f"not UTF-8 text: {args.file} (save it as UTF-8 and try again)")
     delimiter = detect_delimiter(text[:4096])
     rows = list(csv.reader(text.splitlines(), delimiter=delimiter))
     cleaned, stats = clean_rows(rows, not args.keep_headers)

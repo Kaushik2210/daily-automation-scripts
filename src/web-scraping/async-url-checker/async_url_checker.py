@@ -158,10 +158,16 @@ def main(argv=None):
     if args.summarise:
         if not args.summarise.is_file():
             parser.error(f"not a file: {args.summarise}")
-        rows = read_results(args.summarise)
+        try:
+            rows = read_results(args.summarise)
+        except UnicodeDecodeError:
+            parser.error(f"not UTF-8 text: {args.summarise} (save it as UTF-8 and try again)")
         return 1 if report(rows, args.slow, args.only_problems) else 0
 
-    urls, invalid, duplicates = read_urls(args.urls)
+    try:
+        urls, invalid, duplicates = read_urls(args.urls)
+    except UnicodeDecodeError:
+        parser.error("a URL list file is not UTF-8 text (save it as UTF-8 and try again)")
     hosts = {urlsplit(u).netloc.lower() for u in urls}
     print(f"{len(urls)} URL(s) on {len(hosts)} site(s); {duplicates} duplicate(s) removed, "
           f"{len(invalid)} invalid.")

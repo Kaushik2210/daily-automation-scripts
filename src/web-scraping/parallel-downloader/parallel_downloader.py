@@ -133,7 +133,10 @@ def main(argv=None):
     if args.workers < 1 or args.retries < 0:
         parser.error("--workers must be at least 1")
 
-    urls, bad = read_urls(args.urls)
+    try:
+        urls, bad = read_urls(args.urls)
+    except UnicodeDecodeError:
+        parser.error("a URL list file is not UTF-8 text (save it as UTF-8 and try again)")
     if not urls:
         print("No valid http(s) URLs given.", file=sys.stderr)
         return 1

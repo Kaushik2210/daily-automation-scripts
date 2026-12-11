@@ -26,7 +26,13 @@ def main(argv=None):
     parser.add_argument("-o", "--output", type=Path, help="write to this file instead of stdout")
     args = parser.parse_args(argv)
 
-    text = args.file.read_text(encoding="utf-8") if args.file else sys.stdin.read()
+    if args.file and not args.file.is_file():
+        parser.error(f"not a file: {args.file}")
+
+    try:
+        text = args.file.read_text(encoding="utf-8") if args.file else sys.stdin.read()
+    except UnicodeDecodeError:
+        parser.error(f"not UTF-8 text: {args.file or 'stdin'} (save it as UTF-8 and try again)")
     lines = text.splitlines()
     kept = dedupe_lines(lines, args.ignore_case, args.strip)
     result = "\n".join(kept) + ("\n" if kept else "")

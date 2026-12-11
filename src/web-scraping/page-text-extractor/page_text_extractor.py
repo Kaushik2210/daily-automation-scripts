@@ -117,6 +117,9 @@ def load(source):
 
 
 def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        # a Windows console or pipe can't encode every character
+        sys.stdout.reconfigure(errors="replace")
     parser = argparse.ArgumentParser(description="Extract the readable text from a page.")
     parser.add_argument("source", help="a page URL, or a saved .html file")
     parser.add_argument("--width", type=int, default=80, help="wrap lines at this width (80)")

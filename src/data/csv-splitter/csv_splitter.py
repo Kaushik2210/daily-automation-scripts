@@ -57,7 +57,10 @@ def main(argv=None):
     outdir = args.outdir or args.file.parent
     if args.apply:
         outdir.mkdir(parents=True, exist_ok=True)
-    parts = split_file(args.file, args.rows, outdir, args.apply, args.delimiter)
+    try:
+        parts = split_file(args.file, args.rows, outdir, args.apply, args.delimiter)
+    except UnicodeDecodeError:
+        parser.error(f"not UTF-8 text: {args.file} (save it as UTF-8 and try again)")
     for path, count in parts:
         print(f"{path}  ({count} rows)")
     verb = "Wrote" if args.apply else "Would write"

@@ -130,8 +130,11 @@ def main(argv=None):
         now = datetime.fromisoformat(args.stamp).replace(tzinfo=UTC) if args.stamp else None
     except (ZoneInfoNotFoundError, ValueError) as err:
         parser.error(f"bad --tz or --stamp: {err}")
-    with args.csv.open(newline="", encoding="utf-8-sig") as handle:
-        rows = list(csv.DictReader(handle))
+    try:
+        with args.csv.open(newline="", encoding="utf-8-sig") as handle:
+            rows = list(csv.DictReader(handle))
+    except UnicodeDecodeError:
+        parser.error(f"not UTF-8 text: {args.csv} (save it as UTF-8 and try again)")
 
     text, problems = build_calendar(rows, zone, args.utc, args.minutes, args.alarm, now, args.name)
     for number, problem in problems:

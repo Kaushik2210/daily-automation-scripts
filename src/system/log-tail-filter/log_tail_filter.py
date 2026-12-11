@@ -86,6 +86,9 @@ def follow(path, line_filter, emit, interval=0.5, max_seconds=None, max_matches=
 
 
 def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        # a Windows console or pipe can't encode every character
+        sys.stdout.reconfigure(errors="replace")
     parser = argparse.ArgumentParser(description="Follow a log file and filter by pattern.")
     parser.add_argument("file", type=Path, help="the log file")
     parser.add_argument("-p", "--pattern", help="only show lines matching this regex")

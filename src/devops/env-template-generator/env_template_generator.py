@@ -49,6 +49,9 @@ def keys_in(text):
 
 
 def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        # a Windows console or pipe can't encode every character
+        sys.stdout.reconfigure(errors="replace")
     parser = argparse.ArgumentParser(description="Create a .env.example from a .env file.")
     parser.add_argument("env_file", type=Path)
     parser.add_argument("-o", "--output", type=Path,

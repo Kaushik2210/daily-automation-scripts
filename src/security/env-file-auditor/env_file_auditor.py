@@ -59,12 +59,16 @@ def main(argv=None):
     if not args.file.is_file():
         parser.error(f"not a file: {args.file}")
 
-    entries = parse_env(args.file.read_text(encoding="utf-8-sig"))
-    example = None
-    if args.example:
-        example = {name for _, name, _ in parse_env(args.example.read_text(encoding="utf-8-sig"))}
-    problems = audit(entries, example)
-    ignore_text = args.gitignore.read_text(encoding="utf-8") if args.gitignore else None
+    try:
+        entries = parse_env(args.file.read_text(encoding="utf-8-sig"))
+        example = None
+        if args.example:
+            text = args.example.read_text(encoding="utf-8-sig")
+            example = {name for _, name, _ in parse_env(text)}
+        problems = audit(entries, example)
+        ignore_text = args.gitignore.read_text(encoding="utf-8") if args.gitignore else None
+    except UnicodeDecodeError:
+        parser.error("one of the input files is not UTF-8 text (save it as UTF-8 and try again)")
     if ignore_text is not None and not gitignored(args.file, ignore_text):
         problems.append((0, args.file.name, "is NOT listed in .gitignore"))
     for number, name, problem in problems:

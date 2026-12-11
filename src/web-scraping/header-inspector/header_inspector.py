@@ -104,6 +104,9 @@ def fetch_headers(url, follow=False, timeout=15):
 
 
 def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        # a Windows console or pipe can't encode every character
+        sys.stdout.reconfigure(errors="replace")
     parser = argparse.ArgumentParser(description="Inspect HTTP response headers.")
     parser.add_argument("source", help="a URL, or a saved header dump (e.g. from curl -I)")
     parser.add_argument("--follow", action="store_true", help="follow redirects (URLs only)")

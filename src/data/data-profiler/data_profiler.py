@@ -114,10 +114,13 @@ def main(argv=None):
     if args.top < 1 or args.bins < 1:
         parser.error("--top and --bins must be at least 1")
 
-    with args.csv.open(newline="", encoding="utf-8-sig") as handle:
-        reader = csv.reader(handle, delimiter=args.delimiter)
-        header = [h.strip() for h in next(reader, [])]
-        rows = [r + [""] * (len(header) - len(r)) for r in reader if r]
+    try:
+        with args.csv.open(newline="", encoding="utf-8-sig") as handle:
+            reader = csv.reader(handle, delimiter=args.delimiter)
+            header = [h.strip() for h in next(reader, [])]
+            rows = [r + [""] * (len(header) - len(r)) for r in reader if r]
+    except UnicodeDecodeError:
+        parser.error(f"not UTF-8 text: {args.csv} (save it as UTF-8 and try again)")
     if not header or not rows:
         print("No data rows found.", file=sys.stderr)
         return 1
