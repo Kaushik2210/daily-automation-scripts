@@ -38,3 +38,14 @@ def test_output_needs_apply(tmp_path):
     assert not out.exists()
     main([str(src), "-o", str(out), "--apply"])
     assert json.loads(out.read_text()) == {"a": 1}
+
+
+def test_missing_file_or_folder_gives_a_clear_error(tmp_path, capsys):
+    import pytest
+    from json_pretty_printer import main as run
+
+    for target in (tmp_path / "nope.txt", tmp_path):
+        with pytest.raises(SystemExit) as stop:
+            run([str(target)])
+        assert stop.value.code == 2
+        assert "not a file" in capsys.readouterr().err
