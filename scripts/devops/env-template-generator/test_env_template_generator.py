@@ -57,3 +57,18 @@ def test_cli_dry_run_apply_and_drift_check(tmp_path, capsys):
     assert "Missing from it: NEW_VAR" in capsys.readouterr().out
     with pytest.raises(SystemExit):
         eg.main([str(tmp_path / "none.env")])
+
+
+def test_output_survives_a_narrow_console_encoding(tmp_path, monkeypatch):
+    import io
+    import sys
+
+    from env_template_generator import main as run
+
+    source = tmp_path / ".env"
+    source.write_text("# ☃ settings\nPORT=1\n", encoding="utf-8")
+    raw = io.BytesIO()
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(raw, encoding="cp1252"))
+    run([str(source)])
+    sys.stdout.flush()
+    assert b"?" in raw.getvalue()
