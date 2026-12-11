@@ -95,3 +95,21 @@ def test_errors(tmp_path, capsys):
     assert lm.main([str(tmp_path / "gone.log")]) == 1
     with pytest.raises(SystemExit):
         lm.main([str(path), "--since", "yesterday"])
+
+
+def test_output_survives_a_narrow_console_encoding(tmp_path, monkeypatch):
+    import io
+    import sys
+
+    from log_merger import main as run
+
+    source = tmp_path / "app.log"
+    source.write_text(
+        "2026-11-10 09:00:00 snow ☃\n",
+        encoding="utf-8",
+    )
+    raw = io.BytesIO()
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(raw, encoding="cp1252"))
+    run([str(source)])
+    sys.stdout.flush()
+    assert b"?" in raw.getvalue()
