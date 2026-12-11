@@ -147,3 +147,15 @@ def test_cli_plan_and_live_run_with_csv(server, tmp_path, capsys):
         auc.main([f"{server}/ok", "--csv", str(target)])  # never overwrites
     with pytest.raises(SystemExit):
         auc.main([])
+
+
+def test_non_utf8_input_gives_a_clear_error(tmp_path, capsys):
+    import pytest
+    from async_url_checker import main as run
+
+    bad = tmp_path / "bad.txt"
+    bad.write_bytes(b"name,city\nJos\xe9,M\xfcnchen\n")
+    with pytest.raises(SystemExit) as stop:
+        run([str(bad), "--plan"])
+    assert stop.value.code == 2
+    assert "UTF-8" in capsys.readouterr().err
