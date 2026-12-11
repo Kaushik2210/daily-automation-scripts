@@ -30,3 +30,15 @@ def test_cli_dry_run_then_apply(tmp_path, capsys):
     assert "Merged: 2 row(s)" in capsys.readouterr().out
     main([str(a), str(b), "-o", str(out), "--apply", "--add-source"])
     assert out.read_text().splitlines() == ["id,name,source", "1,Ada,a.csv", "2,Lin,b.csv"]
+
+
+def test_non_utf8_input_gives_a_clear_error(tmp_path, capsys):
+    import pytest
+    from csv_merger import main as run
+
+    bad = tmp_path / "bad.csv"
+    bad.write_bytes(b"name,city\nJos\xe9,M\xfcnchen\n")
+    with pytest.raises(SystemExit) as stop:
+        run([str(bad)])
+    assert stop.value.code == 2
+    assert "UTF-8" in capsys.readouterr().err
