@@ -112,3 +112,21 @@ def test_bad_arguments(tmp_path):
     for args in ([str(tmp_path / "gone")], [str(path), "-p", "("], [str(path), "-n", "-1"]):
         with pytest.raises(SystemExit):
             ltf.main(args)
+
+
+def test_output_survives_a_narrow_console_encoding(tmp_path, monkeypatch):
+    import io
+    import sys
+
+    from log_tail_filter import main as run
+
+    source = tmp_path / "app.log"
+    source.write_text(
+        "2026-11-10 09:00:00 INFO snow ☃\n",
+        encoding="utf-8",
+    )
+    raw = io.BytesIO()
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(raw, encoding="cp1252"))
+    run([str(source), "--no-follow"])
+    sys.stdout.flush()
+    assert b"?" in raw.getvalue()
