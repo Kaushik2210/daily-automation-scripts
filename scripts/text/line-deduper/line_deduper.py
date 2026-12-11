@@ -26,6 +26,9 @@ def main(argv=None):
     parser.add_argument("-o", "--output", type=Path, help="write to this file instead of stdout")
     args = parser.parse_args(argv)
 
+    if args.file and not args.file.is_file():
+        parser.error(f"not a file: {args.file}")
+
     text = args.file.read_text(encoding="utf-8") if args.file else sys.stdin.read()
     lines = text.splitlines()
     kept = dedupe_lines(lines, args.ignore_case, args.strip)

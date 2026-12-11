@@ -21,3 +21,14 @@ def test_cli_output_file(tmp_path):
     main([str(src), "-o", str(out)])
     assert out.read_text() == "one\ntwo\n"
     assert src.read_text() == "one\ntwo\none\n"
+
+
+def test_missing_file_or_folder_gives_a_clear_error(tmp_path, capsys):
+    import pytest
+    from line_deduper import main as run
+
+    for target in (tmp_path / "nope.txt", tmp_path):
+        with pytest.raises(SystemExit) as stop:
+            run([str(target)])
+        assert stop.value.code == 2
+        assert "not a file" in capsys.readouterr().err
