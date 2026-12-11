@@ -189,7 +189,10 @@ def main(argv=None):
     if not args.file.is_file():
         parser.error(f"not a file: {args.file}")
 
-    blocks = convert(args.file.read_text(encoding="utf-8-sig"))
+    try:
+        blocks = convert(args.file.read_text(encoding="utf-8-sig"))
+    except UnicodeDecodeError:
+        parser.error(f"not UTF-8 text: {args.file} (save it as UTF-8 and try again)")
     if not blocks:
         print("The file has no content to push.")
         return 1
