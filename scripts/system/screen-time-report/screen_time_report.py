@@ -78,7 +78,10 @@ def main(argv=None):
             parser.error("--date must look like 2026-11-21")
 
     ignore = IDLE_APPS | {a.strip().lower() for a in args.ignore.split(",") if a.strip()}
-    rows = read_rows(args.log)
+    try:
+        rows = read_rows(args.log)
+    except UnicodeDecodeError:
+        parser.error(f"not UTF-8 text: {args.log} (save it as UTF-8 and try again)")
     entries = [e for e in durations(rows, args.idle_gap, ignore)
                if not args.date or e[0].date().isoformat() == args.date]
     if not entries:

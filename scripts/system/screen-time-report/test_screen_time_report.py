@@ -86,3 +86,15 @@ def test_rows_are_sorted(tmp_path):
                    "2026-11-21T09:06:00,C,\n")
     rows = stt.read_rows(log)
     assert [r[1] for r in rows] == ["A", "B", "C"] and rows[0][0] == datetime(2026, 11, 21, 9, 0)
+
+
+def test_non_utf8_input_gives_a_clear_error(tmp_path, capsys):
+    import pytest
+    from screen_time_report import main as run
+
+    bad = tmp_path / "bad.csv"
+    bad.write_bytes(b"name,city\nJos\xe9,M\xfcnchen\n")
+    with pytest.raises(SystemExit) as stop:
+        run([str(bad)])
+    assert stop.value.code == 2
+    assert "UTF-8" in capsys.readouterr().err
