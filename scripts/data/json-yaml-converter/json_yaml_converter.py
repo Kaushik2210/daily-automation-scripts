@@ -35,6 +35,8 @@ def main(argv=None):
     target = args.to or ("yaml" if source == "json" else "json")
     try:
         result = convert(args.file.read_text(encoding="utf-8-sig"), source, target)
+    except UnicodeDecodeError:
+        parser.error(f"not UTF-8 text: {args.file} (save it as UTF-8 and try again)")
     except (json.JSONDecodeError, yaml.YAMLError) as err:
         print(f"Couldn't read {args.file} as {source}: {err}", file=sys.stderr)
         return 1
