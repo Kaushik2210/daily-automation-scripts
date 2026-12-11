@@ -56,6 +56,9 @@ def summarise(text, count=3):
 
 
 def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        # a Windows console or pipe can't encode every character
+        sys.stdout.reconfigure(errors="replace")
     parser = argparse.ArgumentParser(description="Summarise a text file by picking key sentences.")
     parser.add_argument("file", type=Path)
     parser.add_argument("-n", "--sentences", type=int, default=3, help="sentences to keep (3)")

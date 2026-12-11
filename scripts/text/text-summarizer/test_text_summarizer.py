@@ -43,3 +43,22 @@ def test_cli(tmp_path, capsys):
     assert ts.main([str(tiny)]) == 1
     with pytest.raises(SystemExit):
         ts.main([str(tmp_path / "missing.txt")])
+
+
+def test_output_survives_a_narrow_console_encoding(tmp_path, monkeypatch):
+    import io
+    import sys
+
+    from text_summarizer import main as run
+
+    source = tmp_path / "a.txt"
+    source.write_text(
+        "Snow ☃ fell all night. The snow ☃ covered the road. People stayed "
+        "home because of the snow ☃. Schools closed for snow ☃.",
+        encoding="utf-8",
+    )
+    raw = io.BytesIO()
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(raw, encoding="cp1252"))
+    run([str(source)])
+    sys.stdout.flush()
+    assert b"?" in raw.getvalue()
