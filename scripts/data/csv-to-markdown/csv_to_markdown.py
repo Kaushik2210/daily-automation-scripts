@@ -30,8 +30,11 @@ def main(argv=None):
     if not args.file.is_file():
         parser.error(f"not a file: {args.file}")
 
-    with args.file.open(newline="", encoding="utf-8-sig") as handle:
-        rows = list(csv.reader(handle, delimiter=args.delimiter))
+    try:
+        with args.file.open(newline="", encoding="utf-8-sig") as handle:
+            rows = list(csv.reader(handle, delimiter=args.delimiter))
+    except UnicodeDecodeError:
+        parser.error(f"not UTF-8 text: {args.file} (save it as UTF-8 and try again)")
     table = to_markdown(rows, args.align)
     print(table or "The CSV file is empty.")
     return 0

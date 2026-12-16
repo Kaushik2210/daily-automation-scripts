@@ -41,8 +41,11 @@ def main(argv=None):
     if not args.file.is_file():
         parser.error(f"not a file: {args.file}")
 
-    with args.file.open(newline="", encoding="utf-8-sig") as handle:
-        rows = list(csv.reader(handle))
+    try:
+        with args.file.open(newline="", encoding="utf-8-sig") as handle:
+            rows = list(csv.reader(handle))
+    except UnicodeDecodeError:
+        parser.error(f"not UTF-8 text: {args.file} (save it as UTF-8 and try again)")
     columns = [c.strip() for c in args.columns.split(",")] if args.columns else None
     if columns and rows:
         missing = [c for c in columns if c not in rows[0]]

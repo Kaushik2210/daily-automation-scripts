@@ -48,8 +48,11 @@ def main(argv=None):
     if not args.file.is_file():
         parser.error(f"not a file: {args.file}")
 
-    with args.file.open(newline="", encoding="utf-8-sig") as handle:
-        rows = list(csv.reader(handle, delimiter=args.delimiter))
+    try:
+        with args.file.open(newline="", encoding="utf-8-sig") as handle:
+            rows = list(csv.reader(handle, delimiter=args.delimiter))
+    except UnicodeDecodeError:
+        parser.error(f"not UTF-8 text: {args.file} (save it as UTF-8 and try again)")
     stats = column_stats(rows)
     print(f"{len(rows) - 1 if rows else 0} data row(s), {len(stats)} column(s)\n")
     for name, info in stats.items():

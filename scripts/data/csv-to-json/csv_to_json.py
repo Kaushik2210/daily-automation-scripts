@@ -48,8 +48,12 @@ def main(argv=None):
     if not args.file.is_file():
         parser.error(f"not a file: {args.file}")
 
-    with args.file.open(newline="", encoding="utf-8-sig") as handle:
-        records = rows_to_records(list(csv.reader(handle, delimiter=args.delimiter)), args.types)
+    try:
+        with args.file.open(newline="", encoding="utf-8-sig") as handle:
+            rows = list(csv.reader(handle, delimiter=args.delimiter))
+            records = rows_to_records(rows, args.types)
+    except UnicodeDecodeError:
+        parser.error(f"not UTF-8 text: {args.file} (save it as UTF-8 and try again)")
     if args.lines:
         result = "\n".join(json.dumps(r, ensure_ascii=False) for r in records)
     else:

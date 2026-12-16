@@ -1,0 +1,3028 @@
+{
+ "data/chart-generator": {
+  "values": {
+   "csv": "sales-monthly.csv",
+   "y": [
+    "revenue"
+   ],
+   "x": "month",
+   "format": "text"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/csv-cleaner": {
+  "values": {
+   "file": "contacts.csv"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/csv-column-stats": {
+  "values": {
+   "file": "sales.csv"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/csv-deduper": {
+  "values": {
+   "file": "sales.csv",
+   "columns": "region"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/csv-differ": {
+  "values": {
+   "old": "customers-v1.csv",
+   "new": "customers-v2.csv",
+   "key": "id"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "data/csv-merger": {
+  "values": {
+   "files": [
+    "sales.csv",
+    "more-sales.csv"
+   ],
+   "add_source": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/csv-schema-validator": {
+  "values": {
+   "csv": "customers.csv",
+   "schema": "customers-schema.json"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "data/csv-splitter": {
+  "values": {
+   "file": "sales.csv",
+   "rows": "2"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/csv-to-json": {
+  "values": {
+   "file": "sales.csv",
+   "types": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/csv-to-markdown": {
+  "values": {
+   "file": "sales.csv",
+   "align": "right"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/data-anonymizer": {
+  "values": {
+   "csv": "customers.csv"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/data-profiler": {
+  "values": {
+   "csv": "customers.csv",
+   "columns": "age,status,score"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/excel-to-csv": {
+  "values": {
+   "file": "report.xlsx"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/expense-summary": {
+  "values": {
+   "csv": "expenses-2026.csv",
+   "budget": [
+    "groceries=400",
+    "dining=150"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/html-dashboard-builder": {
+  "values": {
+   "data": "dashboard-data.json",
+   "output": "dashboard.html"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/json-pretty-printer": {
+  "values": {
+   "file": "people.json",
+   "sort_keys": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/json-schema-validator": {
+  "values": {
+   "schema": "person.schema.json",
+   "files": [
+    "people/"
+   ]
+  },
+  "exit": [
+   1
+  ]
+ },
+ "data/json-to-csv": {
+  "values": {
+   "file": "people.json"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/json-yaml-converter": {
+  "values": {
+   "file": "config.yaml"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/log-to-sqlite": {
+  "values": {
+   "logs": [
+    "app.log",
+    "access.log"
+   ],
+   "db": "logs.db",
+   "apply": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/parquet-converter": {
+  "values": {
+   "source": "orders.csv",
+   "apply": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/pipeline-runner": {
+  "values": {
+   "pipeline": "pipeline.yml"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/sparkline-printer": {
+  "values": {
+   "csv": "sales-monthly.csv",
+   "column": [
+    "revenue",
+    "costs"
+   ],
+   "stats": true,
+   "style": "unicode"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/sqlite-csv-importer": {
+  "values": {
+   "csv": [
+    "customers.csv",
+    "orders.csv"
+   ],
+   "db": "demo.db",
+   "apply": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "data/sqlite-query-cli": {
+  "values": {
+   "db": "shop.db",
+   "query": "SELECT c.name, COUNT(o.order_id) AS orders, ROUND(SUM(o.qty * o.price), 2) AS spent FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id ORDER BY spent DESC"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "devops/api-smoke-tester": {
+  "values": {
+   "spec": "smoke-tests.json",
+   "validate": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "devops/ci-config-validator": {
+  "values": {
+   "paths": [
+    "workflows/"
+   ]
+  },
+  "exit": [
+   1
+  ]
+ },
+ "devops/ci-status-dashboard": {
+  "values": {
+   "saved": "gh-actions-runs.json",
+   "now": "2026-11-28T12:00:00Z",
+   "links": true
+  },
+  "exit": [
+   1
+  ]
+ },
+ "devops/compose-validator": {
+  "values": {
+   "file": "compose-broken.yml"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "devops/config-drift-detector": {
+  "values": {
+   "files": [
+    "app-dev.env",
+    "app-staging.env",
+    "app-prod.env"
+   ],
+   "labels": [
+    "dev",
+    "staging",
+    "prod"
+   ],
+   "ignore": [
+    "APP_ENV",
+    "LOG_LEVEL"
+   ]
+  },
+  "exit": [
+   1
+  ]
+ },
+ "devops/config-manager": {
+  "values": {
+   "config": "settings.json",
+   "schema": "settings-schema.json"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "devops/cron-explainer": {
+  "values": {
+   "file": "crontab.txt",
+   "start": "2026-11-18 09:30",
+   "next": "2"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "devops/db-backup-runner": {
+  "values": {
+   "sqlite": "shop.db",
+   "dest": "backups-out",
+   "keep": "3",
+   "stamp": "20261128-120000"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "devops/deploy-runner": {
+  "values": {
+   "checklist": "deploy-checklist.yml"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "devops/docker-image-reporter": {
+  "values": {
+   "source": "docker-images.jsonl",
+   "top": "6"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "devops/dockerfile-linter": {
+  "values": {
+   "dockerfile": "Dockerfile"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "devops/env-template-generator": {
+  "values": {
+   "env_file": "app.env",
+   "keep_safe": true
+  },
+  "exit": [
+   0,
+   1
+  ]
+ },
+ "devops/health-check-poller": {
+  "values": {
+   "summarise": "health-results.csv"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "devops/index-validator": {
+  "values": {
+   "root": "mini-repo"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "devops/job-queue": {
+  "values": {
+   "queue": "queue",
+   "add": "python resize.py photo1.jpg",
+   "retries": 3,
+   "delay": 10,
+   "now": "2026-11-30 10:00:00"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "devops/k8s-manifest-linter": {
+  "values": {
+   "paths": [
+    "k8s-app.yaml"
+   ]
+  },
+  "exit": [
+   1
+  ]
+ },
+ "devops/latency-benchmark": {
+  "values": {
+   "summarise": "latencies.txt",
+   "slow": "500"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "devops/makefile-target-lister": {
+  "values": {
+   "makefile": "Makefile",
+   "all": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "devops/mock-server": {
+  "values": {
+   "action": "simulate",
+   "definition": "mock-api.json",
+   "request": "GET /users/7?verbose=1"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "devops/plugin-loader": {
+  "values": {
+   "folder": "plugins"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "devops/port-conflict-checker": {
+  "values": {
+   "compose": [
+    "docker-compose.yml"
+   ],
+   "static": true
+  },
+  "exit": [
+   1
+  ]
+ },
+ "devops/pr-changelog-builder": {
+  "values": {
+   "saved": "gh-merged-prs.json",
+   "since": "2026-11-16",
+   "until": "2026-11-24",
+   "title": "v1.4.0",
+   "no_bots": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "devops/project-scaffolder": {
+  "values": {
+   "template": "python-cli",
+   "name": "Photo Sorter",
+   "author": "Ada Lovelace",
+   "output": "photo-sorter"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "devops/release-tagger": {
+  "values": {
+   "log_file": "commits.txt",
+   "current": "v1.4.2"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "devops/requirements-checker": {
+  "values": {
+   "requirements": "requirements-demo.txt",
+   "latest": "latest-versions.json"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "devops/script-launcher": {
+  "values": {
+   "root": "mini-repo"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "devops/secret-rotation-reminder": {
+  "values": {
+   "inventory": "secrets-inventory.csv",
+   "today": "2026-11-28"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "devops/terraform-plan-summarizer": {
+  "values": {
+   "plan": "tfplan.json"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "devops/uptime-monitor": {
+  "values": {
+   "report": "uptime-log.csv",
+   "min_uptime": "99"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "devops/webhook-receiver": {
+  "values": {
+   "action": "show",
+   "file": "webhook-log.jsonl"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "email/attachment-lister": {
+  "values": {
+   "mbox": "inbox.mbox",
+   "min_kb": 3
+  },
+  "exit": [
+   0
+  ]
+ },
+ "email/email-digest": {
+  "values": {
+   "mbox": "inbox.mbox",
+   "limit": 3
+  },
+  "exit": [
+   0
+  ]
+ },
+ "email/email-report-sender": {
+  "values": {
+   "to": [
+    "team@example.com"
+   ],
+   "sender": "reports@example.com",
+   "subject": "Weekly report",
+   "body_file": "report-body.txt",
+   "attach": [
+    "report-sections/02-results.md"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "email/email-validator": {
+  "values": {
+   "file": "emails.txt",
+   "no_mx": true
+  },
+  "exit": [
+   1
+  ]
+ },
+ "email/eml-to-text": {
+  "values": {
+   "paths": [
+    "message.eml"
+   ],
+   "width": 60
+  },
+  "exit": [
+   0
+  ]
+ },
+ "email/header-analyzer": {
+  "values": {
+   "source": "message.eml"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "email/mailbox-size-reporter": {
+  "values": {
+   "mbox": [
+    "inbox.mbox"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "email/mbox-splitter": {
+  "values": {
+   "source": "inbox.mbox",
+   "out_dir": "pieces"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "email/sender-stats": {
+  "values": {
+   "mbox": "inbox.mbox",
+   "by": "domain"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "email/subject-search": {
+  "values": {
+   "words": [
+    "invoice"
+   ],
+   "mbox": [
+    "inbox.mbox"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "email/unsubscribe-finder": {
+  "values": {
+   "mbox": "inbox.mbox"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/backup-rotator": {
+  "values": {
+   "folder": "backups",
+   "pattern": "project-*",
+   "keep": 3
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/backup-script": {
+  "values": {
+   "sources": [
+    "demo-project"
+   ],
+   "dest": "backups-new",
+   "exclude": [
+    "LICENSE"
+   ],
+   "now": "2026-11-10T09:30:00"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/backup-size-estimator": {
+  "values": {
+   "folders": [
+    "demo-project"
+   ],
+   "exclude": [
+    "*.md"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/backup-verifier": {
+  "values": {
+   "source": "demo-project",
+   "backup": "demo-backup"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "files/bulk-file-renamer": {
+  "values": {
+   "folder": ".",
+   "pattern": "*.JPG",
+   "find": "Holiday Photo",
+   "replace": "trip",
+   "number": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/download-watcher": {
+  "values": {
+   "folder": "downloads/",
+   "settle": "0"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/downloads-sorter": {
+  "values": {
+   "folder": "."
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/duplicate-file-finder": {
+  "values": {
+   "folder": "."
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/empty-folder-cleaner": {
+  "values": {
+   "folder": "."
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/extension-counter": {
+  "values": {
+   "folder": "."
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/file-size-lister": {
+  "values": {
+   "folder": ".",
+   "recursive": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/filename-normalizer": {
+  "values": {
+   "folder": "."
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/folder-organizer": {
+  "values": {
+   "folder": "."
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/folder-sync": {
+  "values": {
+   "source": "sync-source",
+   "target": "sync-target",
+   "delete": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/folder-watcher": {
+  "values": {
+   "folder": "incoming/",
+   "once": true,
+   "run": "python process.py {path}",
+   "settle": "0"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/incremental-backup": {
+  "values": {
+   "source": "demo-project",
+   "dest": "mirror",
+   "exclude": [
+    "LICENSE"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/old-file-finder": {
+  "values": {
+   "folder": ".",
+   "days": "0"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/snapshot-differ": {
+  "values": {
+   "action": "compare",
+   "paths": [
+    "snapshot-old.json",
+    "snapshot-new.json"
+   ]
+  },
+  "exit": [
+   1
+  ]
+ },
+ "files/sync-conflict-finder": {
+  "values": {
+   "folder": "cloud"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "files/tar-archiver": {
+  "values": {
+   "action": "create",
+   "paths": [
+    "demo-project"
+   ],
+   "out": "demo.tar.gz",
+   "exclude": [
+    "*.md"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/tree-printer": {
+  "values": {
+   "folder": "."
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/workspace-cleaner": {
+  "values": {
+   "root": "workspace",
+   "include": "deps,venv"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "files/zip-archiver": {
+  "values": {
+   "sources": [
+    "demo-project"
+   ],
+   "out": "demo.zip",
+   "exclude": [
+    "*.md",
+    "LICENSE"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/branch-lister": {
+  "values": {
+   "refs": "branches.txt",
+   "today": "2026-01-13"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/bulk-repo-cloner": {
+  "values": {
+   "saved": "gh-repos.json",
+   "dest": "repos"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/changed-files-finder": {
+  "values": {
+   "source": "diff-names.txt",
+   "projects": [
+    "apps/*",
+    "libs/*",
+    "services/*"
+   ],
+   "depends": [
+    "libs/shared=apps/web,apps/mobile"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/changelog-generator": {
+  "values": {
+   "log": "git-log.txt",
+   "version": "1.2.0",
+   "date": "2026-01-14"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/commit-message-linter": {
+  "values": {
+   "log": "git-log.txt"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "github/contributor-leaderboard": {
+  "values": {
+   "from_file": "gh-contributors.json",
+   "top": 5,
+   "exclude_bots": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/dead-code-finder": {
+  "values": {
+   "folder": "pyproj/"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/git-author-stats": {
+  "values": {
+   "log": "git-log.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/git-hook-installer": {
+  "values": {
+   "action": "install",
+   "hooks": [
+    "commit-msg",
+    "pre-commit"
+   ],
+   "hooks_dir": "hooks-demo/",
+   "preset": "python"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/git-large-file-finder": {
+  "values": {
+   "source": "git-objects.txt",
+   "min_size": "1M"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/git-log-summarizer": {
+  "values": {
+   "log": "git-log.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/github-stats-reporter": {
+  "values": {
+   "from_file": "gh-repos.json",
+   "today": "2026-11-09"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/gitignore-generator": {
+  "values": {
+   "stacks": [
+    "python",
+    "dotenv",
+    "macos"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/import-graph-builder": {
+  "values": {
+   "folder": "pyproj/"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/issue-exporter": {
+  "values": {
+   "from_file": "gh-issues.json",
+   "state": "open"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/label-auditor": {
+  "values": {
+   "from_file": "gh-labels.json"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "github/language-breakdown": {
+  "values": {
+   "from_file": "gh-repos.json",
+   "weight": "size"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/license-header-adder": {
+  "values": {
+   "paths": [
+    "pyproj/"
+   ],
+   "holder": "Demo Author",
+   "year": "2026"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/pr-review-queue": {
+  "values": {
+   "from_file": "gh-review-prs.json",
+   "today": "2026-11-09"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/rate-limit-checker": {
+  "values": {
+   "from_file": "gh-rate-limit.json",
+   "now": "2026-11-09T11:18:30"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "github/release-notifier": {
+  "values": {
+   "releases": "gh-releases.json",
+   "state": "release-state.json",
+   "no_update": true
+  },
+  "exit": [
+   1
+  ]
+ },
+ "github/repo-activity-heatmap": {
+  "values": {
+   "source": "commit-dates.txt",
+   "end": "2026-11-25",
+   "weeks": "26"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/repo-health-scorer": {
+  "values": {
+   "folder": "pyproj/"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/repo-readme-generator": {
+  "values": {
+   "folder": "demo-project"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/repo-size-reporter": {
+  "values": {
+   "folder": "demo-project"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/stale-branch-cleaner": {
+  "values": {
+   "refs": "branches.txt",
+   "merged": "merged.txt",
+   "today": "2026-01-13"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/standup-generator": {
+  "values": {
+   "log": "git-log.txt",
+   "author": "Ada",
+   "today": "2026-01-13"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/star-tracker": {
+  "values": {
+   "from_file": "gh-repos.json",
+   "log": "stars.csv",
+   "no_record": true,
+   "today": "2026-11-09"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/todo-comment-finder": {
+  "values": {
+   "folder": "demo-project"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "github/weekly-github-report": {
+  "values": {
+   "saved": "gh-weekly.json"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/audio-metadata-reader": {
+  "values": {
+   "paths": [
+    "audio-demo/"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/contact-sheet-maker": {
+  "values": {
+   "folder": "sprites/",
+   "columns": "3",
+   "thumb": "96",
+   "apply": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/exif-stripper": {
+  "values": {
+   "folder": ".",
+   "apply": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/gif-frame-extractor": {
+  "values": {
+   "gif": "animated.gif"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/grayscale-converter": {
+  "values": {
+   "paths": [
+    "."
+   ],
+   "contrast": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/image-compressor": {
+  "values": {
+   "folder": ".",
+   "quality": "40",
+   "apply": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/image-converter": {
+  "values": {
+   "paths": [
+    "."
+   ],
+   "to": "webp",
+   "quality": "80"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/image-metadata-reader": {
+  "values": {
+   "paths": [
+    "Holiday Photo 01.JPG",
+    "logo.png"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/image-resizer": {
+  "values": {
+   "paths": [
+    "."
+   ],
+   "width": "100"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/image-rotator": {
+  "values": {
+   "paths": [
+    "photo-portrait.jpg",
+    "logo.png"
+   ],
+   "rotate": 90,
+   "fix_orientation": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/image-watermarker": {
+  "values": {
+   "folder": ".",
+   "text": "(c) Kaushik 2026",
+   "position": "bottom-left",
+   "apply": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/palette-extractor": {
+  "values": {
+   "image": "palette-demo.png",
+   "colors": "4"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/photo-date-renamer": {
+  "values": {
+   "folder": "."
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/qr-generator": {
+  "values": {
+   "text": "https://kaushik2210.github.io/daily-automation-scripts/",
+   "ascii": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/screenshot-indexer": {
+  "values": {
+   "action": "index",
+   "value": "screenshots/",
+   "index": "shots-index.json",
+   "apply": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/screenshot-organizer": {
+  "values": {
+   "folder": "."
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/similar-image-finder": {
+  "values": {
+   "folder": "similar-demo/"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/sprite-sheet-builder": {
+  "values": {
+   "folder": "sprites/",
+   "columns": "3",
+   "apply": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/thumbnail-generator": {
+  "values": {
+   "folder": ".",
+   "size": "64",
+   "square": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/video-frame-grabber": {
+  "values": {
+   "video": "holiday.mp4",
+   "duration": "95",
+   "every": "30"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/video-info-reporter": {
+  "values": {
+   "from_json": [
+    "ffprobe-holiday.json"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "media/wallpaper-rotator": {
+  "values": {
+   "folder": "wallpapers/"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/bookmark-deduper": {
+  "values": {
+   "export": "bookmarks.html"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/break-reminder": {
+  "values": {
+   "plan": true,
+   "start": "09:00",
+   "every": "45",
+   "total": "180"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/countdown-timer": {
+  "values": {
+   "target": "2026-12-25",
+   "now": "2026-11-04 09:00"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/daily-digest": {
+  "values": {
+   "weather_file": "digest-weather.json",
+   "git_log_file": [
+    "digest-git-log.txt"
+   ],
+   "tasks": "digest-tasks.md",
+   "feed": [
+    "feed.xml"
+   ],
+   "date": "2026-11-30"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/expense-logger": {
+  "values": {
+   "action": "summary",
+   "month": "2026-01",
+   "file": "expenses.csv"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/habit-streak-report": {
+  "values": {
+   "file": "habits.json",
+   "today": "2026-01-08",
+   "window": "7"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/habit-tracker": {
+  "values": {
+   "action": "report",
+   "file": "habits.json",
+   "today": "2026-01-07"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/ics-agenda": {
+  "values": {
+   "calendar": "agenda.ics",
+   "date": "2026-11-16",
+   "days": 3
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/ics-generator": {
+  "values": {
+   "csv": "events.csv",
+   "tz": "Europe/London",
+   "utc": true,
+   "alarm": 10,
+   "stamp": "2026-11-01T08:00"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/journal-cli": {
+  "values": {
+   "file": "journal.md",
+   "show": "2"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/markdown-to-notion": {
+  "values": {
+   "file": "meeting-notes.md"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/notion-db-backup": {
+  "values": {
+   "from_file": "notion-db.json",
+   "format": "simple",
+   "stdout": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/notion-db-sync": {
+  "values": {
+   "csv": "notion-tasks.csv",
+   "existing": "notion-db.json"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/notion-page-exporter": {
+  "values": {
+   "from_file": "notion-blocks.json",
+   "title": "Team wiki"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/notion-task-importer": {
+  "values": {
+   "file": "tasks.txt",
+   "existing": "notion-db.json",
+   "today": "2026-11-09"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/pomodoro-timer": {
+  "values": {
+   "plan": true,
+   "start": "09:00"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/quick-notes": {
+  "values": {
+   "action": "list",
+   "tag": "errands",
+   "file": "notes.json"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/reading-list-manager": {
+  "values": {
+   "action": "list",
+   "file": "reading-list.json"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/reminder-scheduler": {
+  "values": {
+   "file": "reminders.txt",
+   "plan": true,
+   "now": "2026-11-21 09:00"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/snippet-manager": {
+  "values": {
+   "action": "list",
+   "store": "snippets.json"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/time-tracking-report": {
+  "values": {
+   "log": "time-log.csv",
+   "rate": [
+    "60",
+    "website=85"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/timezone-converter": {
+  "values": {
+   "time": "12:00",
+   "source": "Europe/London",
+   "to": [
+    "America/New_York",
+    "Asia/Tokyo",
+    "Asia/Kolkata"
+   ],
+   "date": "2026-01-15"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/todo-cli": {
+  "values": {
+   "action": "list",
+   "file": "todos.json",
+   "all": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/weekly-planner": {
+  "values": {
+   "week_of": "2026-01-05",
+   "goals": [
+    "Finish report",
+    "Gym 3 times"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "notion-productivity/weekly-review": {
+  "values": {
+   "week_of": "2026-01-07",
+   "journal": "journal.md",
+   "habits": "habits.json",
+   "todos": "todos.json",
+   "notes": "notes.json"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "pdf-docs/docx-text-extractor": {
+  "values": {
+   "files": [
+    "contract.docx"
+   ],
+   "markdown": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "pdf-docs/docx-to-markdown": {
+  "values": {
+   "docx": [
+    "report.docx"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "pdf-docs/images-to-pdf": {
+  "values": {
+   "images": [
+    "Holiday Photo 01.JPG",
+    "Holiday Photo 02.JPG",
+    "logo.png"
+   ],
+   "output": "album.pdf"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "pdf-docs/invoice-generator": {
+  "values": {
+   "invoice": "invoice.json",
+   "format": "text"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "pdf-docs/invoice-renamer": {
+  "values": {
+   "folder": "."
+  },
+  "exit": [
+   0
+  ]
+ },
+ "pdf-docs/markdown-to-pdf": {
+  "values": {
+   "file": "README.md"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "pdf-docs/pdf-merger": {
+  "values": {
+   "files": [
+    "report.pdf",
+    "handbook.pdf"
+   ],
+   "output": "combined.pdf",
+   "bookmarks": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "pdf-docs/pdf-metadata-viewer": {
+  "values": {
+   "files": [
+    "report.pdf",
+    "handbook.pdf"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "pdf-docs/pdf-page-counter": {
+  "values": {
+   "paths": [
+    "report.pdf",
+    "handbook.pdf",
+    "scan_0001.pdf"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "pdf-docs/pdf-rotator": {
+  "values": {
+   "file": "handbook.pdf",
+   "angle": 90,
+   "pages": "2-3"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "pdf-docs/pdf-search-indexer": {
+  "values": {
+   "paths": [
+    "report.pdf",
+    "handbook.pdf",
+    "scan_0001.pdf",
+    "scan_0002.pdf"
+   ],
+   "query": "invoice"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "pdf-docs/pdf-splitter": {
+  "values": {
+   "file": "handbook.pdf",
+   "every": "2"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "pdf-docs/pdf-text-extractor": {
+  "values": {
+   "files": [
+    "report.pdf"
+   ],
+   "markers": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/base64-tool": {
+  "values": {
+   "text": "hello world"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/breach-password-checker": {
+  "values": {
+   "sha1": "5BAA61E4C9B93F3F0682250B6CF8331B7EE68FD8",
+   "range_file": "hibp-range.txt"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "security/cert-chain-viewer": {
+  "values": {
+   "target": "fullchain.pem",
+   "today": "2026-11-13"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/checksum-manifest": {
+  "values": {
+   "folder": "."
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/csp-builder": {
+  "values": {
+   "preset": "balanced",
+   "allow": [
+    "script-src=https://cdn.example.com",
+    "connect-src=https://api.example.com"
+   ],
+   "nonce": true,
+   "report_uri": "/csp-reports"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/dependency-vuln-checker": {
+  "values": {
+   "file": "requirements-pinned.txt",
+   "db": "osv-demo-db.json"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "security/dns-lookup": {
+  "values": {
+   "domain": "example.com",
+   "from_file": "dns-response.json"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/env-file-auditor": {
+  "values": {
+   "file": "app.env",
+   "example": "app.env.example",
+   "gitignore": ".gitignore"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "security/file-encryptor": {
+  "values": {
+   "mode": "decrypt",
+   "files": [
+    "secret.txt.enc"
+   ],
+   "passphrase_file": "demo-passphrase.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/file-hasher": {
+  "values": {
+   "paths": [
+    "notes.txt"
+   ],
+   "algorithm": [
+    "md5",
+    "sha256"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/hash-checker": {
+  "values": {
+   "file": "notes.txt",
+   "expected": "005add27b393cab05178d44b51cb2f2bcbfda62132f1a8ebde0be3d6b3f59a37"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/history-secret-scanner": {
+  "values": {
+   "source": "git-history.patch",
+   "include_placeholders": true
+  },
+  "exit": [
+   1
+  ]
+ },
+ "security/integrity-monitor": {
+  "values": {
+   "action": "check",
+   "folder": "demo-project",
+   "baseline": "integrity-baseline.json"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "security/jwt-decoder": {
+  "values": {
+   "file": "sample-jwt.txt",
+   "now": "1764000000"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/note-vault": {
+  "values": {
+   "command": "list",
+   "vault": "demo.vault",
+   "passphrase_file": "demo-passphrase.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/open-ports-lister": {
+  "values": {
+   "parse": "ss.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/password-generator": {
+  "values": {
+   "count": "3",
+   "length": "18"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/password-strength-checker": {
+  "values": {
+   "password": "summer2024"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "security/password-vault": {
+  "values": {
+   "command": "get",
+   "name": "github",
+   "vault": "passwords.vault",
+   "passphrase_file": "demo-passphrase.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/permission-auditor": {
+  "values": {
+   "folder": "."
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/port-scanner": {
+  "values": {
+   "ports": "22,23,80,443,3306,6379,27017",
+   "explain": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/secret-scanner": {
+  "values": {
+   "folder": "."
+  },
+  "exit": [
+   1
+  ]
+ },
+ "security/security-header-checker": {
+  "values": {
+   "source": "site-headers.txt",
+   "min_grade": "D"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/signature-verifier": {
+  "values": {
+   "status": "gpg-status-good.txt",
+   "expect_fingerprint": [
+    "0123456789ABCDEF0123456789ABCDEF01234567"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/ssh-config-auditor": {
+  "values": {
+   "config": "ssh_config-demo"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/ssh-key-auditor": {
+  "values": {
+   "paths": [
+    "ssh-demo"
+   ]
+  },
+  "exit": [
+   1
+  ]
+ },
+ "security/ssl-expiry-checker": {
+  "values": {
+   "targets": [
+    "fullchain.pem",
+    "expired.pem",
+    "expiring.pem"
+   ],
+   "today": "2026-11-13"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "security/token-generator": {
+  "values": {
+   "kind": "hex",
+   "bytes": "16",
+   "prefix": "sk_",
+   "count": "2"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/totp-generator": {
+  "values": {
+   "secret_file": "demo-totp-secret.txt",
+   "time": "1700000000",
+   "count": "3"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/weak-password-auditor": {
+  "values": {
+   "file": "passwords-demo.csv"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "security/whois-lookup": {
+  "values": {
+   "from_file": "whois.txt",
+   "today": "2026-11-13"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/active-window-logger": {
+  "values": {
+   "action": "show",
+   "log": "window-log.csv",
+   "last": "8"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/battery-reporter": {
+  "values": {
+   "sysfs": "battery-demo"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/clipboard-history-logger": {
+  "values": {
+   "action": "search",
+   "term": "flask",
+   "log": "clipboard-log.jsonl"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/dashboard-cli": {
+  "values": {
+   "disk_usage": [
+    "System=412G/476G",
+    "Photos=475G/476G"
+   ],
+   "tasks": "digest-tasks.md",
+   "git_status_file": [
+    "status-app.txt",
+    "status-site.txt",
+    "status-api.txt"
+   ],
+   "date": "2026-11-30",
+   "color": "never"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "system/disk-usage-reporter": {
+  "values": {
+   "paths": [
+    "."
+   ],
+   "warn": "101"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/env-var-lister": {
+  "values": {},
+  "exit": [
+   0
+  ]
+ },
+ "system/error-extractor": {
+  "values": {
+   "files": [
+    "app.log"
+   ],
+   "before": 1
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/event-log-exporter": {
+  "values": {
+   "saved": "journal-events.jsonl",
+   "level": "error",
+   "format": "text"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/folder-size-history": {
+  "values": {
+   "folder": ".",
+   "log": "sizes.csv"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/free-space-alerter": {
+  "values": {
+   "paths": [
+    "."
+   ],
+   "min_free": "1KB"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/hosts-file-viewer": {
+  "values": {
+   "file": "hosts-sample.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/job-scheduler": {
+  "values": {
+   "config": "schedule.json",
+   "simulate": true,
+   "start": "2026-11-30 00:00",
+   "until": "2026-12-01 00:00"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/large-file-finder": {
+  "values": {
+   "folder": ".",
+   "top": "5"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/log-analyzer": {
+  "values": {
+   "files": [
+    "app.log"
+   ],
+   "top": 3
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/log-merger": {
+  "values": {
+   "files": [
+    "logs/server-a.log",
+    "logs/server-b.log"
+   ],
+   "label": true,
+   "since": "2026-11-10 09:02",
+   "until": "2026-11-10 09:06"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/log-rotator": {
+  "values": {
+   "paths": [
+    "logs"
+   ],
+   "max_size": "2KB",
+   "keep": 3
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/log-tail-filter": {
+  "values": {
+   "file": "app.log",
+   "no_follow": true,
+   "level": "ERROR",
+   "lines": 3
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/log-timeline": {
+  "values": {
+   "files": [
+    "app.log"
+   ],
+   "bucket": "30m",
+   "width": 20
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/nginx-log-parser": {
+  "values": {
+   "files": [
+    "access.log"
+   ],
+   "status": "5xx",
+   "columns": "time,ip,method,path,status"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/path-checker": {
+  "values": {
+   "path": "/usr/bin:/definitely/missing:/usr/bin:",
+   "suggest": true
+  },
+  "exit": [
+   1
+  ]
+ },
+ "system/pattern-counter": {
+  "values": {
+   "paths": [
+    "logs"
+   ],
+   "pattern": [
+    "errors=ERROR",
+    "payments=payments",
+    "slowest=handled request ([0-9]+)"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/ping-checker": {
+  "values": {
+   "parse": "ping.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/process-cleaner": {
+  "values": {
+   "names": [
+    "nginx",
+    "systemd"
+   ],
+   "duplicates": true,
+   "min_age": "0",
+   "source": "ps-snapshot.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/process-monitor": {
+  "values": {
+   "names": [
+    "chrome",
+    "nginx",
+    "python",
+    "node"
+   ],
+   "source": "ps-snapshot.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/python-env-reporter": {
+  "values": {},
+  "exit": [
+   0
+  ]
+ },
+ "system/resource-logger": {
+  "values": {
+   "simulate": true,
+   "count": "6",
+   "interval": "60",
+   "start": "2026-11-26T09:00:00"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/screen-time-report": {
+  "values": {
+   "log": "window-log.csv",
+   "idle_gap": "30",
+   "date": "2026-11-20"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/service-status-checker": {
+  "values": {
+   "names": [
+    "nginx",
+    "redis",
+    "docker",
+    "cron"
+   ],
+   "source": "services-systemctl.txt",
+   "list": true
+  },
+  "exit": [
+   1
+  ]
+ },
+ "system/speed-tester": {
+  "values": {
+   "source": "speed-runs.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/startup-lister": {
+  "values": {
+   "root": "startup-demo"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/status-code-counter": {
+  "values": {
+   "files": [
+    "access.log"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/system-info-report": {
+  "values": {},
+  "exit": [
+   0
+  ]
+ },
+ "system/task-scheduler-helper": {
+  "values": {
+   "command": "python C:/scripts/backup.py --apply",
+   "name": "nightly-backup",
+   "every": "weekly",
+   "at": "02:30",
+   "days": "mon,wed,fri",
+   "target": "all"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/temp-cleaner": {
+  "values": {
+   "folders": [
+    "."
+   ],
+   "days": "0"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/top-ips-reporter": {
+  "values": {
+   "files": [
+    "access.log"
+   ],
+   "top": 4
+  },
+  "exit": [
+   0
+  ]
+ },
+ "system/wifi-info-reporter": {
+  "values": {
+   "source": "netsh-wlan.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/bulk-find-replace": {
+  "values": {
+   "folder": ".",
+   "find": "milk",
+   "replace": "oat milk",
+   "pattern": "*.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/case-converter": {
+  "values": {
+   "text": [
+    "FirstName",
+    "shippingAddressLine2"
+   ],
+   "style": "snake"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/changelog-merger": {
+  "values": {
+   "files": [
+    "changelog-api.md",
+    "changelog-web.md",
+    "changelog-cli.md"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/duplicate-text-finder": {
+  "values": {
+   "paths": [
+    "dup-demo"
+   ]
+  },
+  "exit": [
+   1
+  ]
+ },
+ "text/glossary-builder": {
+  "values": {
+   "notes": [
+    "study-notes.md"
+   ],
+   "include_undefined": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/keyword-extractor": {
+  "values": {
+   "paths": [
+    "articles/"
+   ],
+   "top": "4"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/language-detector": {
+  "values": {
+   "files": [
+    "lang-samples.txt"
+   ],
+   "per_line": true
+  },
+  "exit": [
+   1
+  ]
+ },
+ "text/line-deduper": {
+  "values": {
+   "file": "notes.txt",
+   "strip": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/lorem-generator": {
+  "values": {
+   "paragraphs": "2",
+   "sentences": "3",
+   "seed": "7"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/markdown-link-checker": {
+  "values": {
+   "paths": [
+    "handbook/"
+   ]
+  },
+  "exit": [
+   1
+  ]
+ },
+ "text/markdown-report-builder": {
+  "values": {
+   "sections": [
+    "report-sections/"
+   ],
+   "exclude": [
+    "draft*"
+   ],
+   "toc": true,
+   "date": "2026-11-23"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/markdown-site-builder": {
+  "values": {
+   "source": "site-src",
+   "output": "public",
+   "title": "Demo site",
+   "dry_run": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/markdown-to-html": {
+  "values": {
+   "markdown": "meeting-notes.md",
+   "apply": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/markdown-toc-generator": {
+  "values": {
+   "file": "README.md"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/meeting-notes-formatter": {
+  "values": {
+   "notes": "raw-meeting.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/note-search-index": {
+  "values": {
+   "paths": [
+    "notes-corpus"
+   ],
+   "query": "water -bread"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/readability-scorer": {
+  "values": {
+   "files": [
+    "plain-english.txt",
+    "article-long.txt"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/readme-linter": {
+  "values": {
+   "readme": "README.md"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "text/regex-tester": {
+  "values": {
+   "pattern": "^ERROR (?P<date>\\d{4}-\\d{2}-\\d{2}) (.+)$",
+   "text": "INFO 2026-11-03 started\nERROR 2026-11-03 disk almost full\nINFO 2026-11-04 cleaned up\nERROR 2026-11-05 backup timed out",
+   "flags": "m",
+   "replace": "\\g<date>: \\2"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/slugify-text": {
+  "values": {
+   "text": [
+    "Crème Brûlée & Café",
+    "Hello, World!"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/srt-shifter": {
+  "values": {
+   "srt": "subtitles.srt",
+   "shift": "2.5",
+   "apply": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/template-renderer": {
+  "values": {
+   "template": "report-template.txt",
+   "data": "report-data.json"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/text-diff-viewer": {
+  "values": {
+   "old": "old-version.txt",
+   "new": "new-version.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/text-expander": {
+  "values": {
+   "files": [
+    "expand-demo.txt"
+   ],
+   "map": "expander-map.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/text-summarizer": {
+  "values": {
+   "file": "article-long.txt",
+   "sentences": "3",
+   "bullets": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/tfidf-search": {
+  "values": {
+   "paths": [
+    "articles"
+   ],
+   "like": "articles/solar.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/whitespace-stripper": {
+  "values": {
+   "paths": [
+    "."
+   ],
+   "pattern": "*.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/word-counter": {
+  "values": {
+   "files": [
+    "notes.txt",
+    "README.md"
+   ],
+   "top": "3"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "text/wordlist-spellcheck": {
+  "values": {
+   "files": [
+    "draft.txt"
+   ],
+   "wordlist": "wordlist-small.txt"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "web-scraping/api-recorder": {
+  "values": {
+   "spec": "api-calls.json",
+   "outdir": "fixtures"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "web-scraping/async-url-checker": {
+  "values": {
+   "summarise": "link-check-results.csv"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "web-scraping/broken-link-finder": {
+  "values": {
+   "page": "page.html",
+   "base": "https://example.com/",
+   "plan": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "web-scraping/bulk-url-checker": {
+  "values": {
+   "urls": [
+    "urls.txt"
+   ],
+   "plan": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "web-scraping/header-inspector": {
+  "values": {
+   "source": "headers.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "web-scraping/headline-collector": {
+  "values": {
+   "sources": [
+    "news.html"
+   ],
+   "base": "https://dailyexample.test/"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "web-scraping/html-table-extractor": {
+  "values": {
+   "source": "tables.html",
+   "preview": 2
+  },
+  "exit": [
+   0
+  ]
+ },
+ "web-scraping/image-downloader": {
+  "values": {
+   "source": "gallery.html",
+   "base": "https://example.com/shop/",
+   "ext": [
+    "jpg",
+    "webp"
+   ]
+  },
+  "exit": [
+   0
+  ]
+ },
+ "web-scraping/job-listing-watcher": {
+  "values": {
+   "source": "jobs.html",
+   "previous": "jobs-old.html",
+   "base": "https://acme.test/"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "web-scraping/link-extractor": {
+  "values": {
+   "source": "page.html",
+   "base": "https://example.com/"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "web-scraping/link-graph-builder": {
+  "values": {
+   "dir": "site/",
+   "dot": "site.dot"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "web-scraping/meta-tag-auditor": {
+  "values": {
+   "sources": [
+    "seo-page.html"
+   ],
+   "problems_only": true
+  },
+  "exit": [
+   1
+  ]
+ },
+ "web-scraping/page-change-detector": {
+  "values": {
+   "source": "jobs.html",
+   "previous": "jobs-old.html"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "web-scraping/page-text-extractor": {
+  "values": {
+   "source": "article.html",
+   "width": 70
+  },
+  "exit": [
+   0
+  ]
+ },
+ "web-scraping/page-title-fetcher": {
+  "values": {
+   "sources": [
+    "page.html",
+    "page-two.html"
+   ],
+   "description": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "web-scraping/parallel-downloader": {
+  "values": {
+   "urls": [
+    "file-urls.txt"
+   ],
+   "outdir": "dl"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "web-scraping/price-tracker": {
+  "values": {
+   "source": "product.html",
+   "history": "prices.csv",
+   "no_record": true,
+   "target": 80
+  },
+  "exit": [
+   0
+  ]
+ },
+ "web-scraping/rate-limited-fetcher": {
+  "values": {
+   "urls": [
+    "urls.txt"
+   ],
+   "rate": "2"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "web-scraping/robots-checker": {
+  "values": {
+   "targets": [
+    "/private/public/page",
+    "/private/secret",
+    "/admin/panel",
+    "/products"
+   ],
+   "robots": "robots.txt"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "web-scraping/rss-digest": {
+  "values": {
+   "feeds": [
+    "feed.xml"
+   ],
+   "since": "2026-01-01",
+   "limit": "3"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "web-scraping/sitemap-crawler": {
+  "values": {
+   "sitemap": "sitemap-full.xml",
+   "robots": "robots.txt"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "web-scraping/sitemap-lister": {
+  "values": {
+   "sitemap": "sitemap.xml",
+   "newer_than": "2025-12-01"
+  },
+  "exit": [
+   0
+  ]
+ },
+ "web-scraping/url-expander": {
+  "values": {
+   "urls": [
+    "http://Example.org/page?utm_source=news&id=7&fbclid=abc"
+   ],
+   "clean": true,
+   "no_follow": true
+  },
+  "exit": [
+   0
+  ]
+ },
+ "web-scraping/wayback-checker": {
+  "values": {
+   "response": "wayback.json"
+  },
+  "exit": [
+   1
+  ]
+ },
+ "web-scraping/web-scraper": {
+  "values": {
+   "source": "page.html",
+   "selector": [
+    "link=a",
+    "internal=nav a"
+   ],
+   "attr": "href",
+   "base": "https://example.com/"
+  },
+  "exit": [
+   0
+  ]
+ }
+}

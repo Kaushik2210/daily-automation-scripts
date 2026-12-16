@@ -43,7 +43,12 @@ def main(argv=None):
         if not path.is_file():
             parser.error(f"not a file: {path}")
 
-    tables = [read_dicts(path, args.delimiter) for path in args.files]
+    tables = []
+    for path in args.files:
+        try:
+            tables.append(read_dicts(path, args.delimiter))
+        except UnicodeDecodeError:
+            parser.error(f"not UTF-8 text: {path} (save it as UTF-8 and try again)")
     names = [p.name for p in args.files] if args.add_source else None
     columns, rows = merge(tables, names)
     for path, (cols, body) in zip(args.files, tables, strict=True):

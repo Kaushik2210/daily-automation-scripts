@@ -29,10 +29,15 @@ def test_browser_support_rules():
     assert not browser_support("import urllib.request")["ok"]
     assert not browser_support("from urllib import request")["ok"]
     assert not browser_support("import subprocess")["ok"]
+    opted_in = "# web-ok: git is optional\nimport subprocess\n"
+    assert browser_support(opted_in)["ok"]
+    assert browser_support("# web-ok: offline modes\nimport urllib.request\n")["ok"]
+    assert not browser_support("import urllib.request\n")["ok"]   # without the opt-in
     assert browser_support("from urllib.parse import quote")["ok"]
     pil = browser_support("from PIL import Image")
     assert pil["ok"] and pil["packages"] == ["pillow"]
     assert "requests" in browser_support("import requests")["reason"]
+    assert browser_support("from fpdf import FPDF")["packages"] == ["fpdf2", "ssl"]
 
 
 def test_plan_info(tmp_path):

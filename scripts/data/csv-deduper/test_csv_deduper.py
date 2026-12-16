@@ -31,3 +31,15 @@ def test_cli_unknown_column_and_apply(tmp_path, capsys):
     assert not out.exists()
     main([str(src), "--columns", "email", "-o", str(out), "--apply"])
     assert out.read_text().splitlines() == ["id,email", "1,a@x"]
+
+
+def test_non_utf8_input_gives_a_clear_error(tmp_path, capsys):
+    import pytest
+    from csv_deduper import main as run
+
+    bad = tmp_path / "bad.csv"
+    bad.write_bytes(b"name,city\nJos\xe9,M\xfcnchen\n")
+    with pytest.raises(SystemExit) as stop:
+        run([str(bad)])
+    assert stop.value.code == 2
+    assert "UTF-8" in capsys.readouterr().err
