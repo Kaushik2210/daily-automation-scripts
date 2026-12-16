@@ -62,7 +62,10 @@ def main(argv=None):
     if not args.file.is_file():
         parser.error(f"not a file: {args.file}")
 
-    text = args.file.read_text(encoding="utf-8")
+    try:
+        text = args.file.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        parser.error(f"not UTF-8 text: {args.file} (save it as UTF-8 and try again)")
     toc = build_toc(find_headings(text), args.min_level, args.max_level)
     if not toc:
         print("No headings found in that level range.")

@@ -32,7 +32,13 @@ def main(argv=None):
                         help="really write --output (default only previews it)")
     args = parser.parse_args(argv)
 
-    text = args.file.read_text(encoding="utf-8-sig") if args.file else sys.stdin.read()
+    if args.file and not args.file.is_file():
+        parser.error(f"not a file: {args.file}")
+
+    try:
+        text = args.file.read_text(encoding="utf-8-sig") if args.file else sys.stdin.read()
+    except UnicodeDecodeError:
+        parser.error(f"not UTF-8 text: {args.file or 'stdin'} (save it as UTF-8 and try again)")
     try:
         result = format_json(text, args.indent, args.sort_keys, args.minify)
     except json.JSONDecodeError as err:

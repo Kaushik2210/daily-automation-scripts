@@ -145,7 +145,9 @@ json.dumps({'code': code, 'stdout': out.getvalue(), 'stderr': err.getvalue(), 'f
     if (!response.ok) throw new Error("Couldn't load the tool's source code.");
     py.FS.mkdirTree("/tool");
     py.FS.writeFile(`/tool/${pyFile(tool)}`, await response.text());
-    py.runPython("import os, shutil\nshutil.rmtree('/work', ignore_errors=True)\nos.makedirs('/work')");
+    // A previous run leaves the process inside /work, and a folder can't be removed while it is
+    // the current directory, so step out first and don't fail if anything is left behind.
+    py.runPython("import os, shutil\nos.chdir('/')\nshutil.rmtree('/work', ignore_errors=True)\nos.makedirs('/work', exist_ok=True)");
     for (const [path, file] of uploads) {
       if (path.endsWith("/")) { py.FS.mkdirTree(`/work/${path}`); continue; }
       const dir = path.split("/").slice(0, -1).join("/");
@@ -402,6 +404,11 @@ json.dumps({'code': code, 'stdout': out.getvalue(), 'stderr': err.getvalue(), 'f
       control = h("textarea", { id, "aria-describedby": describedBy, placeholder: "One value per line", spellcheck: "false" });
       control.value = Array.isArray(start) ? start.join("\n") : "";
       getters[arg.dest] = () => control.value.split("\n").map((s) => s.trim()).filter(Boolean);
+    } else if (typeof start === "string" && start.includes("\n")) {
+      // A single-line input would silently drop the line breaks, so give this value a box.
+      control = h("textarea", { id, rows: 4, "aria-describedby": describedBy, spellcheck: "false" });
+      control.value = start;
+      getters[arg.dest] = () => control.value;
     } else {
       const numeric = arg.type === "int" || arg.type === "float";
       control = h("input", { id, type: numeric ? "number" : "text", step: arg.type === "float" ? "any" : numeric ? "1" : null,
